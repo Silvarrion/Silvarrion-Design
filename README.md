@@ -1,0 +1,91 @@
+# silvarrion-design
+
+Gemeinsame Quelle für Design-Tokens, Komponenten-CSS und Schriften aller Silvarrion-Projekte. Die erzeugten Dateien liegen fertig in `dist/` – beim Installieren wird nichts gebaut.
+
+Das Brand Book (Farben, Typografie, Komponenten, Verwendungshinweise) ist das **Silvarrion Design System**. Dieses Repo ist dessen technische Ausgabe: Was dort festgelegt ist, kommt über `src/tokens.json` hierher.
+
+## Themes
+
+| Theme | Projekte |
+|---|---|
+| `central` | Esports Central Web + App |
+| `hub` | Esportshub, Admin-Panel, federation |
+| `silvarrion` | silvarrion.at |
+| – | WordPress-Plugin: nur Maße, Radien und Schriften, keine Theme-Farben |
+
+`central` ist der Standard (`:root`); die anderen Themes setzen nur, was abweicht.
+
+## Inhalt
+
+| Datei | Inhalt |
+|---|---|
+| `dist/tokens.css` | Alle Tokens als CSS-Variablen, je Theme über `data-theme` |
+| `dist/components.css` | Komponentenklassen (`.hk-btn`, `.hk-card`, `.sv-member` …) |
+| `dist/fonts.css` | `@font-face` für die Schriften in `fonts/` |
+| `dist/shadcn.css` | shadcn/ui-Variablen (HSL-Tripel) je Theme |
+| `dist/tailwind-preset.js` | Tailwind-Preset (nur `theme.extend`) |
+| `dist/tokens.ts` | Themes und Maße als Zahlen für die Expo-App |
+| `dist/tokens.json` | Rohdaten |
+| `src/AUSWEIS.md` | Verbindliche Spezifikation des Mitgliedsausweises |
+
+## Einbinden
+
+### Next.js (mit Tailwind)
+
+```bash
+pnpm add github:Silvarrion/silvarrion-design#v1.0.0
+```
+
+```js
+// tailwind.config.js
+import silvarrion from "silvarrion-design/tailwind-preset";
+export default { presets: [silvarrion], content: ["./src/**/*.{ts,tsx}"] };
+```
+
+```css
+/* globals.css */
+@import "silvarrion-design/tokens.css";
+@import "silvarrion-design/shadcn.css";     /* nur mit shadcn/ui */
+@import "silvarrion-design/components.css"; /* nur wenn die hk-/sv-Klassen gebraucht werden */
+@import "silvarrion-design/fonts.css";      /* oder Schriften über next/font laden */
+```
+
+```tsx
+<html lang="de" data-theme="hub">
+```
+
+### Expo-App
+
+```ts
+import { themes, spacing, radius, typography } from "silvarrion-design/tokens";
+
+const c = themes.central;
+<View style={{ backgroundColor: c.surface, borderRadius: radius.lg, padding: spacing[4] }} />
+```
+
+Alle Maße sind Zahlen (px), Easing-Kurven `[x1, y1, x2, y2]`.
+
+### Statische Seiten (silvarrion.at) und WordPress-Plugin
+
+Keine CDN-Links. Die benötigten Dateien aus einem Tag in den eigenen Ordner kopieren, z. B.:
+
+```bash
+git clone --depth 1 --branch v1.0.0 https://github.com/Silvarrion/silvarrion-design.git /tmp/sd
+cp -r /tmp/sd/dist /tmp/sd/fonts ./assets/silvarrion-design/
+```
+
+Die Ordnerstruktur `dist/` + `fonts/` beibehalten, weil `fonts.css` die Schriften über `../fonts/…` lädt. Das WordPress-Plugin nutzt nur den Block `:root { … }` mit Maßen, Radien und Schriften aus `tokens.css` plus `fonts.css`.
+
+## Änderungen
+
+1. `src/tokens.json` (bzw. `src/components.css`) ändern – nie `dist/` von Hand.
+2. `pnpm build`
+3. Eintrag in `CHANGELOG.md`
+4. Version in `package.json` erhöhen (SemVer: entfernte/umbenannte Tokens = Major)
+5. Commit, dann Tag `vX.Y.Z` setzen und pushen
+
+Die GitHub-Action `check` baut bei jedem Push und Pull Request neu und schlägt fehl, wenn `dist/` nicht zu `src/` passt.
+
+## Lizenz
+
+Code unter MIT, Schriften unter SIL Open Font License, Marken ausgenommen – siehe [LICENSE](LICENSE).

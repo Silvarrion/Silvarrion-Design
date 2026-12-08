@@ -1,0 +1,31 @@
+{
+  "name": "silvarrion-design",
+  "version": "1.0.0",
+  "description": "Design-Tokens, Komponenten-CSS und Schriften aller Silvarrion-Projekte",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "files": [
+    "dist",
+    "fonts",
+    "src/AUSWEIS.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./components.css": "./dist/components.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./shadcn.css": "./dist/shadcn.css",
+    "./tailwind-preset": {
+      "types": "./dist/tailwind-preset.d.ts",
+      "default": "./dist/tailwind-preset.js"
+    },
+    "./tokens": "./dist/tokens.ts",
+    "./tokens.json": "./dist/tokens.json"
+  }
+}

@@ -1,0 +1,889 @@
+/* Silvarrion Design System – generiert aus src/tokens.json, nicht von Hand ändern */
+/* =========================================================
+   Silvarrion Design System — Komponenten-Stylesheet
+   Teil 1: Halogen Kit (design/css/system.css aus esportscentral), Farben je Produkt über das Theme (Central, Hub)
+           ab "Base"; alle Werte kommen aus tokens.json (--hk-*).
+   Teil 2: Gemeinsame Bausteine aus Hub, Central und App (sv-*).
+   In den Next.js-Apps lädt next/font die Schriften selbst (CSP font-src 'self');
+   der @import oben gilt nur für diese Vorschau.
+   ========================================================= */
+
+/* Schriftfamilien: tokens.json type.families → --font-*; das Kit liest --hk-font-* */
+:root {
+  --hk-font-display: var(--font-display);
+  --hk-font-sans: var(--font-sans);
+  --hk-font-mono: var(--font-mono);
+}
+
+/* ---------- Base ----------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--hk-font-sans);
+  font-size: var(--hk-text-md);
+  line-height: var(--hk-leading-normal);
+  color: var(--hk-ink);
+  background-color: var(--hk-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6,
+p, li, dd {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--hk-halogen);
+  color: var(--hk-contrast);
+}
+
+a {
+  color: var(--hk-halogen);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--hk-duration-quick) var(--hk-ease-snap);
+}
+a:hover {
+  border-bottom-color: var(--hk-halogen);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--hk-hairline);
+  margin: var(--hk-space-5) 0;
+}
+
+/* ---------- Typography utilities -------------------------- */
+.hk-display-lg,
+.hk-display-md,
+.hk-display-sm {
+  font-family: var(--hk-font-display);
+  font-weight: 600;
+  letter-spacing: var(--hk-track-tight);
+  line-height: var(--hk-leading-tight);
+  text-wrap: pretty;
+  color: var(--hk-ink);
+  margin: 0;
+}
+.hk-display-lg { font-size: var(--hk-display-lg); font-weight: 700; }
+.hk-display-md { font-size: var(--hk-display-md); }
+.hk-display-sm { font-size: var(--hk-display-sm); }
+
+.hk-headline {
+  font-family: var(--hk-font-display);
+  font-size: var(--hk-text-xl);
+  font-weight: 600;
+  letter-spacing: var(--hk-track-tight);
+  line-height: var(--hk-leading-snug);
+  margin: 0;
+  color: var(--hk-ink);
+}
+
+.hk-body {
+  font-family: var(--hk-font-sans);
+  font-size: var(--hk-text-md);
+  line-height: var(--hk-leading-normal);
+  color: var(--hk-ink);
+  margin: 0;
+}
+.hk-body-sm {
+  font-family: var(--hk-font-sans);
+  font-size: var(--hk-text-sm);
+  line-height: var(--hk-leading-normal);
+  color: var(--hk-ink-muted);
+  margin: 0;
+}
+
+.hk-label {
+  font-family: var(--hk-font-sans);
+  font-size: var(--hk-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--hk-track-wide);
+  color: var(--hk-ink-muted);
+}
+
+.hk-mono {
+  font-family: var(--hk-font-mono);
+  font-size: var(--hk-text-sm);
+  letter-spacing: 0;
+  color: var(--hk-ink);
+}
+
+/* ---------- Icons ----------------------------------------- */
+/* Every glyph is a block-level box on the same 18px grid, so an icon never
+   sits on a text baseline and never changes the height of its container. */
+.hk-icon,
+[data-lucide],
+.lucide {
+  display: block;
+  flex: 0 0 auto;
+  width: var(--hk-icon-md);
+  height: var(--hk-icon-md);
+  stroke-width: var(--hk-icon-stroke);
+  color: currentColor;
+}
+.hk-icon--sm { width: var(--hk-icon-sm); height: var(--hk-icon-sm); }
+.hk-icon--lg { width: var(--hk-icon-lg); height: var(--hk-icon-lg); }
+
+/* Icon well — the only approved way to frame a glyph on a surface. */
+.hk-icon-well {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: var(--hk-well-md);
+  height: var(--hk-well-md);
+  color: var(--hk-halogen);
+  background-color: var(--hk-surface-raised);
+  border-radius: var(--hk-radius-md);
+  box-shadow: var(--hk-ring-hairline);
+}
+.hk-icon-well > * {
+  width: var(--hk-icon-lg);
+  height: var(--hk-icon-lg);
+}
+.hk-icon-well--sm {
+  width: var(--hk-well-sm);
+  height: var(--hk-well-sm);
+  border-radius: 8px;
+}
+.hk-icon-well--sm > * {
+  width: var(--hk-icon-sm);
+  height: var(--hk-icon-sm);
+}
+.hk-icon-well--muted { color: var(--hk-ink-muted); }
+.hk-icon-well--live {
+  color: var(--hk-halogen);
+  background-color: var(--hk-halogen-ghost);
+  box-shadow: inset 0 0 0 1px var(--hk-halogen);
+}
+
+/* ---------- Layout primitives ----------------------------- */
+.hk-container {
+  width: 100%;
+  max-width: var(--hk-container);
+  margin-inline: auto;
+  padding-inline: var(--hk-gutter);
+}
+
+.hk-stack > * + * { margin-top: var(--hk-space-4); }
+.hk-stack-lg > * + * { margin-top: var(--hk-space-6); }
+.hk-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hk-space-3);
+}
+
+/* ---------- Surfaces -------------------------------------- */
+.hk-surface {
+  background-color: var(--hk-surface);
+  box-shadow: var(--hk-ring-hairline);
+  border-radius: var(--hk-radius-lg);
+}
+.hk-surface-raised {
+  background-color: var(--hk-surface-raised);
+  box-shadow: var(--hk-ring-hairline);
+  border-radius: var(--hk-radius-lg);
+}
+
+/* ---------- Chip / Tag ------------------------------------ */
+.hk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hk-space-2);
+  min-height: 26px;
+  padding: 0 10px;
+  font-family: var(--hk-font-sans);
+  font-size: var(--hk-text-xs);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--hk-track-wide);
+  text-transform: uppercase;
+  color: var(--hk-ink-muted);
+  background: transparent;
+  border-radius: var(--hk-radius-sm);
+  box-shadow: var(--hk-ring-hairline);
+}
+.hk-chip .hk-icon,
+.hk-chip [data-lucide] {
+  width: var(--hk-icon-sm);
+  height: var(--hk-icon-sm);
+}
+.hk-chip--accent {
+  color: var(--hk-halogen);
+  box-shadow: 0 0 0 1px var(--hk-halogen);
+  background: var(--hk-halogen-ghost);
+}
+.hk-chip__dot {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--hk-radius-full);
+  background: var(--hk-halogen);
+  box-shadow: 0 0 8px var(--hk-halogen-glow);
+}
+
+/* =========================================================
+   BUTTON — Morphing kinetic pill
+   ========================================================= */
+.hk-btn {
+  --hk-btn-pad: 32px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hk-space-2);
+  min-height: var(--hk-control-md);
+  padding: 0 var(--hk-btn-pad);
+  font-family: var(--hk-font-sans);
+  font-size: var(--hk-text-md);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--hk-halogen);
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--hk-radius-full);
+  box-shadow: 0 0 0 2px var(--hk-halogen);
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color var(--hk-duration-slow) var(--hk-ease-kinetic),
+    border-radius var(--hk-duration-slow) var(--hk-ease-kinetic),
+    box-shadow var(--hk-duration-slow) var(--hk-ease-kinetic),
+    transform var(--hk-duration-quick) var(--hk-ease-snap);
+}
+.hk-btn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--hk-radius-full);
+  background-color: var(--hk-halogen);
+  transform: translate(-50%, -50%) scale(0.1);
+  opacity: 0;
+  z-index: -1;
+  transition:
+    transform var(--hk-duration-sweep) var(--hk-ease-kinetic),
+    opacity var(--hk-duration-sweep) var(--hk-ease-kinetic);
+}
+.hk-btn__text {
+  display: inline-block;
+  transition: transform var(--hk-duration-sweep) var(--hk-ease-kinetic);
+}
+.hk-btn__icon {
+  display: block;
+  flex: 0 0 auto;
+  width: var(--hk-icon-md);
+  height: var(--hk-icon-md);
+  color: currentColor;
+  transition:
+    transform var(--hk-duration-sweep) var(--hk-ease-kinetic),
+    opacity var(--hk-duration-sweep) var(--hk-ease-kinetic),
+    left var(--hk-duration-sweep) var(--hk-ease-kinetic);
+}
+/* The lead glyph parks one full gutter outside the button and is centred on
+   the optical axis, not on the text baseline. */
+.hk-btn__icon--lead {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--hk-btn-pad) * -1);
+  transform: translateY(-50%);
+  opacity: 0;
+}
+.hk-btn__icon--trail {
+  position: relative;
+}
+.hk-btn:hover {
+  color: var(--hk-contrast);
+  border-radius: var(--hk-radius-lg);
+  box-shadow: var(--hk-glow-accent);
+}
+.hk-btn:hover::before {
+  transform: translate(-50%, -50%) scale(22);
+  opacity: 1;
+}
+.hk-btn:hover .hk-btn__text {
+  transform: translateX(10px);
+}
+.hk-btn:hover .hk-btn__icon--lead {
+  left: calc(var(--hk-btn-pad) * 0.5);
+  opacity: 1;
+}
+.hk-btn:hover .hk-btn__icon--trail {
+  transform: translateX(28px);
+  opacity: 0;
+}
+.hk-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--hk-halogen), 0 0 0 6px var(--hk-halogen-soft);
+}
+.hk-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 0 0 4px var(--hk-halogen);
+}
+.hk-btn[disabled],
+.hk-btn:disabled {
+  color: var(--hk-ink-dim);
+  box-shadow: 0 0 0 2px var(--hk-hairline);
+  cursor: not-allowed;
+}
+.hk-btn[disabled]::before,
+.hk-btn:disabled::before { display: none; }
+
+/* Button variants */
+.hk-btn--secondary {
+  color: var(--hk-ink);
+  box-shadow: var(--hk-ring-hairline);
+  background-color: var(--hk-surface-raised);
+}
+.hk-btn--secondary:hover {
+  color: var(--hk-ink);
+  border-radius: var(--hk-radius-lg);
+  box-shadow: inset 0 0 0 1px var(--hk-halogen), 0 0 18px var(--hk-halogen-soft);
+}
+.hk-btn--secondary::before { background-color: transparent; }
+
+.hk-btn--ghost {
+  color: var(--hk-ink);
+  box-shadow: none;
+  background-color: transparent;
+}
+.hk-btn--ghost:hover {
+  color: var(--hk-halogen);
+  box-shadow: inset 0 0 0 1px var(--hk-halogen);
+}
+.hk-btn--ghost::before { background-color: transparent; }
+.hk-btn--ghost.is-active,
+.hk-btn--ghost[aria-current="page"] {
+  color: var(--hk-contrast);
+  background-color: var(--hk-halogen);
+  border-radius: var(--hk-radius-md);
+  box-shadow: var(--hk-glow-accent-sm);
+}
+
+.hk-btn--sm {
+  --hk-btn-pad: 20px;
+  min-height: var(--hk-control-sm);
+  font-size: var(--hk-text-sm);
+}
+.hk-btn--lg {
+  --hk-btn-pad: 40px;
+  min-height: var(--hk-control-lg);
+  font-size: var(--hk-text-lg);
+}
+.hk-btn--lg .hk-btn__icon {
+  width: var(--hk-icon-lg);
+  height: var(--hk-icon-lg);
+}
+
+/* Icon-only: a square target, never a pill squeezed around a glyph. */
+.hk-btn--icon {
+  --hk-btn-pad: 0px;
+  width: var(--hk-control-md);
+  padding: 0;
+}
+.hk-btn--sm.hk-btn--icon { width: var(--hk-control-sm); }
+.hk-btn--lg.hk-btn--icon { width: var(--hk-control-lg); }
+
+/* =========================================================
+   INPUT — Ring-outlined raised field
+   ========================================================= */
+.hk-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-space-2);
+}
+.hk-field__label {
+  font-family: var(--hk-font-sans);
+  font-size: var(--hk-text-xs);
+  font-weight: 600;
+  letter-spacing: var(--hk-track-wide);
+  text-transform: uppercase;
+  color: var(--hk-ink-muted);
+}
+.hk-input {
+  appearance: none;
+  width: 100%;
+  min-height: var(--hk-control-md);
+  padding: 14px 16px;
+  font-family: var(--hk-font-sans);
+  font-size: var(--hk-text-md);
+  line-height: 1.2;
+  color: var(--hk-ink);
+  background-color: var(--hk-surface-raised);
+  border: 0;
+  border-radius: var(--hk-radius-lg);
+  box-shadow: var(--hk-ring-hairline);
+  caret-color: var(--hk-halogen);
+  transition:
+    box-shadow var(--hk-duration-base) var(--hk-ease-kinetic),
+    background-color var(--hk-duration-quick) var(--hk-ease-snap);
+}
+.hk-input::placeholder { color: var(--hk-ink-dim); }
+.hk-input:hover { box-shadow: var(--hk-ring-strong); }
+.hk-input:focus,
+.hk-input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--hk-halogen), 0 0 18px var(--hk-halogen-soft);
+}
+.hk-input[disabled],
+.hk-input:disabled {
+  color: var(--hk-ink-dim);
+  background-color: var(--hk-surface);
+  cursor: not-allowed;
+}
+
+.hk-field__hint {
+  font-family: var(--hk-font-sans);
+  font-size: var(--hk-text-xs);
+  color: var(--hk-ink-muted);
+}
+
+/* Input group with leading icon */
+.hk-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.hk-input-group__icon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  width: var(--hk-icon-md);
+  height: var(--hk-icon-md);
+  color: var(--hk-ink-muted);
+  pointer-events: none;
+}
+.hk-input-group .hk-input { padding-left: 46px; }
+.hk-input-group:focus-within .hk-input-group__icon { color: var(--hk-halogen); }
+
+/* =========================================================
+   CARD — 14px surface with hairline + accent rule on hover
+   ========================================================= */
+.hk-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-space-3);
+  padding: var(--hk-space-5);
+  background-color: var(--hk-surface);
+  border-radius: var(--hk-radius-lg);
+  box-shadow: var(--hk-ring-hairline), var(--hk-lift-card);
+  overflow: hidden;
+  transition:
+    box-shadow var(--hk-duration-base) var(--hk-ease-kinetic),
+    transform var(--hk-duration-base) var(--hk-ease-kinetic);
+}
+.hk-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--hk-halogen);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--hk-duration-slow) var(--hk-ease-kinetic);
+}
+.hk-card:hover {
+  box-shadow: inset 0 0 0 1px var(--hk-halogen-soft), var(--hk-lift-card), 0 0 24px var(--hk-halogen-ghost);
+  transform: translateY(-2px);
+}
+.hk-card:hover::before { transform: scaleX(1); }
+
+.hk-card__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: var(--hk-well-md);
+  height: var(--hk-well-md);
+  color: var(--hk-halogen);
+  background-color: var(--hk-surface-raised);
+  border-radius: var(--hk-radius-md);
+  box-shadow: var(--hk-ring-hairline);
+  transition:
+    color var(--hk-duration-base) var(--hk-ease-kinetic),
+    background-color var(--hk-duration-base) var(--hk-ease-kinetic),
+    box-shadow var(--hk-duration-base) var(--hk-ease-kinetic);
+}
+.hk-card__icon > * {
+  width: var(--hk-icon-lg);
+  height: var(--hk-icon-lg);
+}
+.hk-card:hover .hk-card__icon {
+  color: var(--hk-contrast);
+  background-color: var(--hk-halogen);
+  box-shadow: var(--hk-glow-accent-sm);
+}
+.hk-card__title {
+  font-family: var(--hk-font-display);
+  font-size: var(--hk-text-xl);
+  font-weight: 600;
+  letter-spacing: var(--hk-track-tight);
+  line-height: var(--hk-leading-snug);
+  color: var(--hk-ink);
+  margin: 0;
+}
+.hk-card__body {
+  font-size: var(--hk-text-sm);
+  color: var(--hk-ink-muted);
+  line-height: var(--hk-leading-normal);
+  margin: 0;
+}
+.hk-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hk-space-3);
+  margin-top: var(--hk-space-3);
+  padding-top: var(--hk-space-3);
+  border-top: 1px solid var(--hk-hairline);
+}
+
+/* =========================================================
+   CHECKBOX — Pill-square hybrid with sweep fill
+   ========================================================= */
+.hk-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hk-space-3);
+  font-family: var(--hk-font-sans);
+  font-size: var(--hk-text-sm);
+  color: var(--hk-ink);
+  cursor: pointer;
+  user-select: none;
+}
+.hk-checkbox__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.hk-checkbox__box {
+  position: relative;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  background-color: var(--hk-surface-raised);
+  border-radius: var(--hk-radius-full);
+  box-shadow: var(--hk-ring-hairline);
+  overflow: hidden;
+  transition:
+    border-radius var(--hk-duration-slow) var(--hk-ease-kinetic),
+    box-shadow var(--hk-duration-base) var(--hk-ease-kinetic);
+}
+.hk-checkbox__box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hk-halogen);
+  transform: scale(0);
+  border-radius: var(--hk-radius-full);
+  transition:
+    transform var(--hk-duration-slow) var(--hk-ease-kinetic),
+    border-radius var(--hk-duration-slow) var(--hk-ease-kinetic);
+}
+.hk-checkbox__box::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 5px;
+  border-left: 2px solid var(--hk-contrast);
+  border-bottom: 2px solid var(--hk-contrast);
+  transform: translate(-55%, -75%) rotate(-45deg) scale(0);
+  opacity: 0;
+  transition:
+    transform var(--hk-duration-base) var(--hk-ease-kinetic) 120ms,
+    opacity var(--hk-duration-base) var(--hk-ease-kinetic) 120ms;
+}
+.hk-checkbox:hover .hk-checkbox__box {
+  box-shadow: 0 0 0 1px var(--hk-halogen);
+}
+.hk-checkbox__input:focus-visible + .hk-checkbox__box {
+  box-shadow: 0 0 0 2px var(--hk-halogen), 0 0 0 6px var(--hk-halogen-soft);
+}
+.hk-checkbox__input:checked + .hk-checkbox__box {
+  border-radius: var(--hk-radius-md);
+  box-shadow: 0 0 0 2px var(--hk-halogen), 0 0 12px var(--hk-halogen-soft);
+}
+.hk-checkbox__input:checked + .hk-checkbox__box::before {
+  transform: scale(1);
+  border-radius: var(--hk-radius-md);
+}
+.hk-checkbox__input:checked + .hk-checkbox__box::after {
+  transform: translate(-55%, -75%) rotate(-45deg) scale(1);
+  opacity: 1;
+}
+
+/* =========================================================
+   TABS — Raised pill container with sliding indicator
+   ========================================================= */
+.hk-tabs {
+  display: inline-flex;
+  padding: 6px;
+  background-color: var(--hk-surface);
+  border-radius: var(--hk-radius-full);
+  box-shadow: var(--hk-ring-hairline);
+  gap: 4px;
+}
+.hk-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hk-space-2);
+  min-height: 36px;
+  padding: 0 20px;
+  font-family: var(--hk-font-sans);
+  font-size: var(--hk-text-sm);
+  font-weight: 600;
+  color: var(--hk-ink-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--hk-radius-full);
+  cursor: pointer;
+  transition:
+    color var(--hk-duration-base) var(--hk-ease-kinetic),
+    background-color var(--hk-duration-base) var(--hk-ease-kinetic),
+    border-radius var(--hk-duration-slow) var(--hk-ease-kinetic);
+}
+.hk-tab:hover {
+  color: var(--hk-ink);
+}
+.hk-tab[aria-selected="true"],
+.hk-tab.is-active {
+  color: var(--hk-contrast);
+  background-color: var(--hk-halogen);
+  border-radius: var(--hk-radius-md);
+  box-shadow: var(--hk-glow-accent-sm);
+}
+.hk-tab:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--hk-halogen), 0 0 0 6px var(--hk-halogen-soft);
+}
+
+.hk-tabs--sm { padding: 4px; }
+.hk-tabs--sm .hk-tab {
+  min-height: 30px;
+  padding: 0 14px;
+  font-size: var(--hk-text-xs);
+}
+.hk-tab .hk-icon,
+.hk-tab [data-lucide] {
+  width: var(--hk-icon-sm);
+  height: var(--hk-icon-sm);
+}
+
+/* =========================================================
+   SIGNATURE — Kinetic Dispatch CTA
+   ========================================================= */
+.hk-dispatch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--hk-space-6);
+  padding: var(--hk-space-6) var(--hk-space-7);
+  background-color: var(--hk-surface);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 100% 0%, var(--hk-halogen-ghost), transparent 60%),
+    radial-gradient(ellipse 60% 60% at 0% 100%, rgba(184, 222, 111, 0.04), transparent 60%);
+  border-radius: var(--hk-radius-xl);
+  box-shadow: var(--hk-ring-hairline), var(--hk-lift-card);
+  overflow: hidden;
+}
+.hk-dispatch::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--hk-halogen), transparent);
+  opacity: 0.6;
+}
+.hk-dispatch__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-space-3);
+  min-width: 0;
+}
+.hk-dispatch__title {
+  font-family: var(--hk-font-display);
+  font-size: var(--hk-display-sm);
+  font-weight: 700;
+  letter-spacing: var(--hk-track-tight);
+  line-height: var(--hk-leading-tight);
+  color: var(--hk-ink);
+  margin: 0;
+}
+.hk-dispatch__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hk-space-5);
+  margin-top: var(--hk-space-2);
+}
+.hk-dispatch__metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hk-dispatch__metric-value {
+  font-family: var(--hk-font-mono);
+  font-size: var(--hk-text-lg);
+  font-weight: 600;
+  color: var(--hk-ink);
+}
+.hk-dispatch__metric-label {
+  font-family: var(--hk-font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: var(--hk-track-wide);
+  text-transform: uppercase;
+  color: var(--hk-ink-muted);
+}
+.hk-dispatch__action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+@media (max-width: 720px) {
+  .hk-dispatch {
+    grid-template-columns: 1fr;
+    padding: var(--hk-space-5);
+  }
+  .hk-dispatch__action { justify-content: flex-start; }
+}
+
+/* =========================================================
+   Accessibility & motion preferences
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--hk-halogen);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   TEIL 2 — Gemeinsame Bausteine (sv-*)
+   ========================================================= */
+
+/* ---------- Code-Eingabe (6 Ziffern, E-Mail-Code / 2FA) ----
+   Quelle: esportscentral src/components/otp-input.tsx */
+.sv-code {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--hk-space-2);
+  max-width: 400px;
+}
+.sv-code__digit {
+  appearance: none;
+  min-width: 0;
+  height: var(--hk-control-lg);
+  border: 1px solid var(--hk-hairline-strong);
+  border-radius: 12px;
+  background: var(--hk-canvas);
+  color: var(--hk-ink);
+  font-family: var(--hk-font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  transition: border-color var(--hk-duration-quick) var(--hk-ease-snap), box-shadow var(--hk-duration-quick) var(--hk-ease-snap);
+}
+.sv-code__digit:focus { border-color: var(--hk-halogen); box-shadow: var(--hk-glow-accent-sm); }
+.sv-code__digit[aria-invalid="true"] { border-color: var(--hk-danger); }
+.sv-code__digit:disabled { opacity: .5; }
+
+/* ---------- Mitgliedsausweis ------------------------------
+   Quelle: docs/AUSWEIS.md (verbindlich), Hub src/components/MembershipCardView.tsx
+   Feste Farben (card-*, status-*), unabhängig vom Produkt-Theme. */
+.sv-member { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 420px; }
+.sv-member__expired {
+  border-radius: 10px; padding: 6px 12px; font-size: 12px; font-weight: 500;
+  color: var(--status-cancelled); background: rgba(255, 107, 107, 0.1); border: 1px solid rgba(255, 107, 107, 0.3);
+}
+.sv-member__card {
+  display: flex; flex-direction: column; overflow: hidden; aspect-ratio: 85.6 / 54;
+  border-radius: var(--hk-radius-lg); background: var(--card-surface); border: 1px solid var(--card-hairline);
+  color: var(--card-ink); box-shadow: var(--card-lift);
+}
+.sv-member__band {
+  --band: var(--brand-hub-cyan);
+  display: flex; align-items: center; gap: 10px; flex: 0 0 auto; height: var(--card-band); padding: 0 16px;
+  background: var(--band); color: #0A0C10;
+}
+.sv-member__band--light-text { color: #FFFFFF; }
+.sv-member__logo {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px;
+  border: 1px solid currentColor; font-family: var(--hk-font-display); font-size: 12px; font-weight: 700; opacity: .9;
+}
+.sv-member__org { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--hk-font-display); font-size: 14px; font-weight: 600; }
+.sv-member__title { flex: 0 0 auto; font-size: 10px; font-weight: 600; letter-spacing: var(--hk-track-wide); text-transform: uppercase; }
+.sv-member__body { display: flex; flex: 1; min-height: 0; align-items: center; gap: 16px; padding: 0 16px; }
+.sv-member__photo {
+  display: grid; place-items: center; flex: 0 0 auto; width: 76px; height: 96px; border-radius: 6px;
+  background: var(--card-photo); border: 1px solid var(--card-hairline); color: var(--card-muted);
+  font-family: var(--hk-font-display); font-size: 20px; font-weight: 600; object-fit: cover;
+}
+.sv-member__name { margin: 0; font-family: var(--hk-font-display); font-size: 18px; font-weight: 600; line-height: 1.2; }
+.sv-member__nr { margin: 4px 0 0; font-family: var(--hk-font-mono); font-size: 12px; color: var(--card-sub); }
+.sv-member__cat { margin: 2px 0 0; font-size: 12px; color: var(--card-muted); }
+.sv-member__status {
+  --st: var(--status-active);
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 2px 8px; border-radius: var(--hk-radius-full);
+  font-size: 11px; font-weight: 500; color: var(--st);
+  background: color-mix(in srgb, var(--st) 10%, transparent); border: 1px solid color-mix(in srgb, var(--st) 20%, transparent);
+}
+.sv-member__status::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--st); }
+.sv-member__status--passive { --st: var(--status-passive); }
+.sv-member__status--honorary { --st: var(--status-honorary); }
+.sv-member__status--pending { --st: var(--status-pending); }
+.sv-member__status--cancelled { --st: var(--status-cancelled); }
+.sv-member__foot {
+  display: flex; flex: 0 0 auto; justify-content: space-between; padding: 8px 16px;
+  border-top: 1px solid var(--card-hairline); font-family: var(--hk-font-mono); font-size: 11px; color: var(--card-muted);
+}
+.sv-member__foot .is-expired { color: var(--status-cancelled); font-weight: 500; }
+.sv-member--expired .sv-member__card { border-color: var(--status-cancelled); }
+
+/* ---------- Kennzahl (Datensignale für Hub und Admin-Panel) ---- */
+.sv-stat {
+  display: flex; flex-direction: column; gap: 6px; padding: var(--hk-space-5);
+  background: var(--hk-surface); border-radius: var(--hk-radius-lg); box-shadow: var(--hk-ring-hairline);
+  min-width: 180px;
+}
+.sv-stat__label { font-size: var(--hk-text-sm); color: var(--hk-ink-muted); }
+.sv-stat__value { font-family: var(--hk-font-mono); font-size: 28px; font-weight: 600; line-height: 1.1; color: var(--hk-ink); font-variant-numeric: tabular-nums; }
+.sv-stat__delta { display: inline-flex; align-items: center; gap: 4px; font-family: var(--hk-font-mono); font-size: var(--hk-text-sm); font-variant-numeric: tabular-nums; }
+.sv-stat__delta--gain { color: var(--gain-ink); }
+.sv-stat__delta--loss { color: var(--loss-ink); }
+.sv-stat__delta--caution { color: var(--caution); }
+.sv-stat__bar { height: 6px; border-radius: 999px; background: var(--hk-surface-raised); overflow: hidden; }
+.sv-stat__bar > span { display: block; height: 100%; border-radius: inherit; background: var(--progress); }
