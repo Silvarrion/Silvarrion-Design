@@ -791,6 +791,65 @@ hr {
 }
 
 /* =========================================================
+   UI/UX-Regeln 1.1 (26.12.2026) – gemeinsam für Hub, Central, Admin, federation
+   ========================================================= */
+
+/* Zeilen-Aktionen: auf Touch immer sichtbar, sonst bei Hover UND Tastaturfokus.
+   <tr class="hk-row"> … <div class="hk-row-actions"> <button aria-label="Bearbeiten: Name">…</button> </div> */
+.hk-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hk-space-1, 4px);
+  opacity: 0;
+  transition: opacity var(--hk-duration-quick) var(--hk-ease-snap);
+}
+.hk-row:hover .hk-row-actions,
+.hk-row:focus-within .hk-row-actions,
+.hk-row-actions:focus-within,
+.hk-row-actions[data-open="true"] {
+  opacity: 1;
+}
+@media (hover: none), (pointer: coarse) {
+  .hk-row-actions { opacity: 1; }
+}
+
+/* Mindest-Tippfläche: kleine Icon-Buttons wachsen auf Touch-Geräten auf 44px. */
+@media (pointer: coarse) {
+  .hk-btn--sm.hk-btn--icon,
+  .hk-touch-target {
+    min-width: var(--min-touch);
+    min-height: var(--min-touch);
+  }
+}
+
+/* Lade-Gerüst: Container mit role="status" + Text „Lädt …“ in .hk-sr-only. */
+.hk-skeleton {
+  display: block;
+  background-color: var(--hk-surface-raised);
+  border-radius: var(--hk-radius-md);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hk-skeleton { animation: hk-skeleton-pulse 1.6s var(--hk-ease-snap) infinite; }
+}
+@keyframes hk-skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* Nur für Screenreader (für Projekte ohne Tailwind). */
+.hk-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
    TEIL 2 — Gemeinsame Bausteine (sv-*)
    ========================================================= */
 

@@ -33,7 +33,7 @@ Das Brand Book (Farben, Typografie, Komponenten, Verwendungshinweise) ist das **
 ### Next.js (mit Tailwind)
 
 ```bash
-pnpm add github:Silvarrion/silvarrion-design#v1.0.0
+pnpm add github:Silvarrion/silvarrion-design#v1.1.0
 ```
 
 ```js
@@ -70,11 +70,31 @@ Alle Maße sind Zahlen (px), Easing-Kurven `[x1, y1, x2, y2]`.
 Keine CDN-Links. Die benötigten Dateien aus einem Tag in den eigenen Ordner kopieren, z. B.:
 
 ```bash
-git clone --depth 1 --branch v1.0.0 https://github.com/Silvarrion/silvarrion-design.git /tmp/sd
+git clone --depth 1 --branch v1.1.0 https://github.com/Silvarrion/silvarrion-design.git /tmp/sd
 cp -r /tmp/sd/dist /tmp/sd/fonts ./assets/silvarrion-design/
 ```
 
 Die Ordnerstruktur `dist/` + `fonts/` beibehalten, weil `fonts.css` die Schriften über `../fonts/…` lädt. Das WordPress-Plugin nutzt nur den Block `:root { … }` mit Maßen, Radien und Schriften aus `tokens.css` plus `fonts.css`.
+
+## UI/UX-Regeln (ab 1.1.0)
+
+Gelten für alle Oberflächen: Esportshub, Esports Central (Web + App), Admin-Panel, federation, WordPress-Plugin, silvarrion.at. Neue Seiten halten sie ein, bestehende werden schrittweise umgestellt.
+
+| Regel | Umsetzung |
+|---|---|
+| **Mindestschrift 12px** | Kleinste Stufe `hk-text-xs` (Tailwind `text-xs`). Kein `text-[9px]`/`[10px]`/`[11px]`, auch nicht in Badges. Ausnahme: Druckvorlagen. |
+| **Zwei Grau-Stufen** | Lesbarer Nebentext immer `hk-ink-muted` (`text-muted-foreground`), nie per Deckkraft abgeschwächt (`/50`, `/60` …). `hk-ink-dim` nur für Platzhalter und gesperrte Elemente. |
+| **Kontrast** | Text ≥ 4,5:1, große Schrift und Icons ≥ 3:1 – gegen die Fläche, auf der er wirklich steht (oft `hk-surface-raised`). |
+| **Icon-Buttons** | Jeder Button ohne sichtbaren Text hat ein `aria-label`, das den Eintrag nennt („Bearbeiten: Max Mustermann“), plus Tooltip. Dekorative Icons `aria-hidden`. |
+| **Zeilen-Aktionen** | Nie nur beim Darüberfahren: `.hk-row` + `.hk-row-actions` (Touch immer sichtbar, Tastatur bei Fokus) oder ein „⋯“-Menü. |
+| **Tippfläche** | Mindestens 44px auf Touch (`--min-touch`, `.hk-touch-target`). |
+| **Tabs** | Aktiver Tab steht in der URL (`?tab=` oder eigene Unterseite): Zurück, Neuladen und Teilen funktionieren. |
+| **Ladezustände** | Jede Seite mit Server-Daten hat ein Gerüst in Seitenform (`.hk-skeleton`), Container mit `role="status"` und „Lädt …“ für Screenreader. Kein leerer Bildschirm, kein generischer Spinner. |
+| **Leer, Fehler, offline** | Jede Liste hat einen Leerzustand mit nächstem Schritt; Fehler mit „Erneut versuchen“. |
+| **Formulare** | Fehler direkt am Feld (`aria-describedby`), nicht nur als Toast; Speichern-Zustand am Knopf; Eingaben 16px (kein iOS-Zoom). |
+| **Bewegung** | Animationen nur mit `prefers-reduced-motion: no-preference`. |
+| **Bestätigen** | Löschen und Trennen über den gemeinsamen Bestätigungsdialog des Projekts, mit Name des Eintrags. |
+| **Farben** | Nur Tokens, keine festen Hex-Werte im Code (Ausnahme: Druckvorlagen, Ausweis nach `src/AUSWEIS.md`). |
 
 ## Änderungen
 
