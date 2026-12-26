@@ -850,6 +850,74 @@ hr {
 }
 
 /* =========================================================
+   Badges & Erfolge (1.2.0) – Central-Profil, Vitrine, LAN-Seiten
+   ========================================================= */
+
+/* <a class="hk-badge hk-badge--tier-gold"> <span class="hk-badge__icon">…svg…</span>
+     <span class="hk-badge__body"><span class="hk-badge__tier">GOLD</span>
+       <strong class="hk-badge__title">…</strong><span class="hk-badge__meta">…</span>
+       <span class="hk-badge__progress"><span style="width:60%"></span></span></span></a>
+   Stufe nie nur über die Farbe: .hk-badge__tier nennt sie immer als Text. */
+.hk-badge {
+  --hk-badge-tone: var(--hk-hairline-strong);
+  display: flex;
+  gap: var(--hk-space-3, 12px);
+  align-items: flex-start;
+  padding: var(--hk-space-4, 16px);
+  background: var(--hk-surface);
+  border: 1px solid var(--hk-badge-tone);
+  border-radius: var(--hk-radius-lg);
+  color: var(--hk-ink);
+  text-decoration: none;
+  transition: border-color var(--hk-duration-quick) var(--hk-ease-snap), border-radius var(--hk-duration-slow) var(--hk-ease-kinetic);
+}
+a.hk-badge:hover, button.hk-badge:hover { border-radius: var(--hk-radius-md); }
+.hk-badge--tier-bronze { --hk-badge-tone: var(--tier-bronze); }
+.hk-badge--tier-silver { --hk-badge-tone: var(--tier-silver); }
+.hk-badge--tier-gold { --hk-badge-tone: var(--tier-gold); }
+.hk-badge--tier-platinum { --hk-badge-tone: var(--tier-platinum); }
+.hk-badge--verified-lan { --hk-badge-tone: var(--hk-halogen); }
+.hk-badge__icon {
+  flex: 0 0 auto;
+  width: var(--hk-well-md);
+  height: var(--hk-well-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--hk-radius-md);
+  background: var(--hk-surface-raised);
+  color: var(--hk-badge-tone);
+}
+.hk-badge__icon svg { width: var(--hk-icon-lg); height: var(--hk-icon-lg); }
+.hk-badge__body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.hk-badge__tier {
+  font-size: var(--hk-text-xs);
+  font-weight: 600;
+  letter-spacing: var(--hk-track-wide, 0.06em);
+  text-transform: uppercase;
+  color: var(--hk-badge-tone);
+}
+.hk-badge__title { font-weight: 600; overflow-wrap: anywhere; }
+.hk-badge__meta { font-size: var(--hk-text-sm); color: var(--hk-ink-muted); }
+.hk-badge__new {
+  font-size: var(--hk-text-xs);
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--hk-radius-full);
+  background: var(--hk-halogen);
+  color: var(--hk-contrast);
+}
+.hk-badge__progress {
+  display: block;
+  height: 6px;
+  margin-top: 4px;
+  background: var(--hk-surface-raised);
+  border-radius: var(--hk-radius-full);
+  overflow: hidden;
+}
+.hk-badge__progress > span { display: block; height: 100%; background: var(--hk-badge-tone); border-radius: inherit; }
+
+/* =========================================================
    TEIL 2 — Gemeinsame Bausteine (sv-*)
    ========================================================= */
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 – 2026-12-26
+
+- **Badge-Stufen** für alle Produkte gleich: `tier-bronze` #C8834B, `tier-silver` #C9D0DA, `tier-gold` #E8B54A (wärmer als `caution`), `tier-platinum` #C7B8FF. Alle ab 4,9:1 auf jeder Fläche, aber nur für Rand, Icon und Stufen-Chip.
+- Neue Klassen `.hk-badge` mit `--tier-*`-Varianten, `__icon`, `__tier`, `__title`, `__meta`, `__new`, `__progress` (Konzept: Badges & Erfolge in Esports Central).
+
 ## 1.1.0 – 2026-12-26
 
 - **Hub:** `hk-ink-muted` von `#8A8A8A` auf `#949494`. Vorher nur 4,4:1 auf `hk-surface-raised`, jetzt ab 5,0:1 auf allen Flächen (auch `--muted-foreground` in `shadcn.css` und `tokens.ts`).

@@ -33,7 +33,7 @@ Das Brand Book (Farben, Typografie, Komponenten, Verwendungshinweise) ist das **
 ### Next.js (mit Tailwind)
 
 ```bash
-pnpm add github:Silvarrion/silvarrion-design#v1.1.0
+pnpm add github:Silvarrion/silvarrion-design#v1.2.0
 ```
 
 ```js
@@ -70,7 +70,7 @@ Alle Maße sind Zahlen (px), Easing-Kurven `[x1, y1, x2, y2]`.
 Keine CDN-Links. Die benötigten Dateien aus einem Tag in den eigenen Ordner kopieren, z. B.:
 
 ```bash
-git clone --depth 1 --branch v1.1.0 https://github.com/Silvarrion/silvarrion-design.git /tmp/sd
+git clone --depth 1 --branch v1.2.0 https://github.com/Silvarrion/silvarrion-design.git /tmp/sd
 cp -r /tmp/sd/dist /tmp/sd/fonts ./assets/silvarrion-design/
 ```
 
@@ -94,6 +94,7 @@ Gelten für alle Oberflächen: Esportshub, Esports Central (Web + App), Admin-Pa
 | **Formulare** | Fehler direkt am Feld (`aria-describedby`), nicht nur als Toast; Speichern-Zustand am Knopf; Eingaben 16px (kein iOS-Zoom). |
 | **Bewegung** | Animationen nur mit `prefers-reduced-motion: no-preference`. |
 | **Bestätigen** | Löschen und Trennen über den gemeinsamen Bestätigungsdialog des Projekts, mit Name des Eintrags. |
+| **Badges** | Stufe immer als Text (`.hk-badge__tier`), Farbe nur zusätzlich über `tier-*`. Kein Gesamt-Level, keine Rangliste. |
 | **Farben** | Nur Tokens, keine festen Hex-Werte im Code (Ausnahme: Druckvorlagen, Ausweis nach `src/AUSWEIS.md`). |
 
 ## Änderungen
