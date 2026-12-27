@@ -142,6 +142,7 @@ export default {
       },
       "transitionDuration": {
         "quick": "var(--hk-duration-quick)",
+        "work": "var(--hk-duration-work)",
         "base": "var(--hk-duration-base)",
         "slow": "var(--hk-duration-slow)",
         "sweep": "var(--hk-duration-sweep)"

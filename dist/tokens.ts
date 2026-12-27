@@ -186,6 +186,7 @@ export const motion = {
   },
   "duration": {
     "quick": 200,
+    "work": 200,
     "base": 400,
     "slow": 600,
     "sweep": 800

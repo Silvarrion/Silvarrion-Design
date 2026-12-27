@@ -76,7 +76,7 @@ cp -r /tmp/sd/dist /tmp/sd/fonts ./assets/silvarrion-design/
 
 Die Ordnerstruktur `dist/` + `fonts/` beibehalten, weil `fonts.css` die Schriften über `../fonts/…` lädt. Das WordPress-Plugin nutzt nur den Block `:root { … }` mit Maßen, Radien und Schriften aus `tokens.css` plus `fonts.css`.
 
-## UI/UX-Regeln (ab 1.1.0)
+## UI/UX-Regeln (ab 1.1.0, erweitert in 1.3.0)
 
 Gelten für alle Oberflächen: Esportshub, Esports Central (Web + App), Admin-Panel, federation, WordPress-Plugin, silvarrion.at. Neue Seiten halten sie ein, bestehende werden schrittweise umgestellt.
 
@@ -87,12 +87,18 @@ Gelten für alle Oberflächen: Esportshub, Esports Central (Web + App), Admin-Pa
 | **Kontrast** | Text ≥ 4,5:1, große Schrift und Icons ≥ 3:1 – gegen die Fläche, auf der er wirklich steht (oft `hk-surface-raised`). |
 | **Icon-Buttons** | Jeder Button ohne sichtbaren Text hat ein `aria-label`, das den Eintrag nennt („Bearbeiten: Max Mustermann“), plus Tooltip. Dekorative Icons `aria-hidden`. |
 | **Zeilen-Aktionen** | Nie nur beim Darüberfahren: `.hk-row` + `.hk-row-actions` (Touch immer sichtbar, Tastatur bei Fokus) oder ein „⋯“-Menü. |
-| **Tippfläche** | Mindestens 44px auf Touch (`--min-touch`, `.hk-touch-target`). |
+| **Tippfläche** | Trefferfläche mindestens 44px, die sichtbare Größe darf kleiner sein. `.hk-btn--sm` (sichtbar 38px) und kleine Icon-Buttons haben sie eingebaut, ohne das Layout zu ändern; eigene Elemente nutzen `.hk-touch-target`. Gilt auch für Textlinks in Navigation und Fußzeile (Padding statt größerer Schrift). |
 | **Tabs** | Aktiver Tab steht in der URL (`?tab=` oder eigene Unterseite): Zurück, Neuladen und Teilen funktionieren. |
 | **Ladezustände** | Jede Seite mit Server-Daten hat ein Gerüst in Seitenform (`.hk-skeleton`), Container mit `role="status"` und „Lädt …“ für Screenreader. Kein leerer Bildschirm, kein generischer Spinner. |
 | **Leer, Fehler, offline** | Jede Liste hat einen Leerzustand mit nächstem Schritt; Fehler mit „Erneut versuchen“. |
-| **Formulare** | Fehler direkt am Feld (`aria-describedby`), nicht nur als Toast; Speichern-Zustand am Knopf; Eingaben 16px (kein iOS-Zoom). |
-| **Bewegung** | Animationen nur mit `prefers-reduced-motion: no-preference`. |
+| **Formulare** | Fehler direkt am Feld (`aria-describedby`), nicht nur als Toast, und erst beim Verlassen des Felds bzw. beim Absenden – nicht beim Tippen. Knopf während des Sendens sperren und den Zustand zeigen; bei einem Fehler „Erneut versuchen“. Eingaben 16px (kein iOS-Zoom). Feldbeschriftungen in normaler Schreibweise (`.hk-field__label`), nicht in Großbuchstaben. |
+| **Bewegung** | Zwei Klassen. **Arbeitsbewegung** 150–250 ms (`hk-duration-work`, Standard aller Komponenten): Menüs, Dialoge, Tabs, Checkboxen, Radius-Morph und Füll-Effekt im eingeloggten Bereich; Einblenden ab 95–97 % Größe vom auslösenden Element aus, Ausblenden etwa 20 % kürzer. **Signaturbewegung** (Radius-Morph 600 ms, Sweep 800 ms) nur auf öffentlichen Seiten und bei besonderen Momenten wie einem neuen Badge – per `.hk-motion-signature` auf `<body>` oder einem Container. Keine Bewegung bei Tastaturbedienung und bei Dingen, die dutzendfach am Tag angeklickt werden. Alles nur mit `prefers-reduced-motion: no-preference`. |
+| **Hover** | Nur für Maus und Trackpad: `:hover`-Regeln stehen in `@media (hover: hover) and (pointer: fine)`, sonst bleibt der Zustand am Handy nach dem Tippen hängen. Der Gedrückt-Zustand (`:active`, `scale(0.97)`) gilt überall. |
+| **Überschriften** | `text-wrap: balance` (keine einzelnen Wörter in der letzten Zeile), Fließtext `pretty`. Keine Kicker (kleine Großbuchstaben-Zeile über der Überschrift) und keine Deko-Nummern („01 ·“). |
+| **Zahlen** | In Tabellen, Kennzahlen und Beträgen gleich breit (`tabular-nums`, in Tabellen automatisch). |
+| **Gruppen** | Abstand zwischen Gruppen mindestens doppelt so groß wie innerhalb einer Gruppe (z. B. Felder `space-3`, Abschnitte `space-6`). |
+| **Verschachtelte Ecken** | Innerer Radius = äußerer Radius − Rahmen − Abstand, aber nie unter die Hälfte des äußeren. Beispiel: Karte `radius-lg` 16px mit 12px Innenabstand → Element darin 8px (`radius-sm`). |
+| **Fluchtlinien** | In Navigation, Seitenleisten und Einstellungen höchstens drei senkrechte Kanten, an denen Text beginnt. Icons in einer Spalte, Text in einer, Werte rechtsbündig. |
 | **Bestätigen** | Löschen und Trennen über den gemeinsamen Bestätigungsdialog des Projekts, mit Name des Eintrags. |
 | **Badges** | Stufe immer als Text (`.hk-badge__tier`), Farbe nur zusätzlich über `tier-*`. Kein Gesamt-Level, keine Rangliste. |
 | **Farben** | Nur Tokens, keine festen Hex-Werte im Code (Ausnahme: Druckvorlagen, Ausweis nach `src/AUSWEIS.md`). |

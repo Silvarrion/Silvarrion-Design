@@ -13,6 +13,18 @@
   --hk-font-display: var(--font-display);
   --hk-font-sans: var(--font-sans);
   --hk-font-mono: var(--font-mono);
+
+  /* Bewegung in zwei Klassen (1.3): Arbeitsbewegung ist Standard, damit eingeloggte Bereiche
+     schnell bleiben. Die Signaturbewegung (Radius-Morph 600 ms, Sweep 800 ms) schalten öffentliche
+     Seiten und besondere Momente mit .hk-motion-signature ein – auf einem Container oder <body>. */
+  --hk-motion-morph: var(--hk-duration-work);
+  --hk-motion-fill: var(--hk-duration-work);
+  --hk-motion-move: var(--hk-duration-work);
+}
+.hk-motion-signature {
+  --hk-motion-morph: var(--hk-duration-slow);
+  --hk-motion-fill: var(--hk-duration-sweep);
+  --hk-motion-move: var(--hk-duration-base);
 }
 
 /* ---------- Base ----------------------------------------- */
@@ -38,9 +50,18 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Überschriften ausgleichen (keine einzelnen Wörter in der letzten Zeile), Fließtext nur „pretty“. */
 h1, h2, h3, h4, h5, h6,
+.hk-display-lg, .hk-display-md, .hk-display-sm, .hk-headline {
+  text-wrap: balance;
+}
 p, li, dd {
   text-wrap: pretty;
+}
+
+/* Zahlen in Tabellen gleich breit, damit Spalten ruhig stehen. */
+table, td, th {
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection {
@@ -54,8 +75,10 @@ a {
   border-bottom: 1px solid transparent;
   transition: border-color var(--hk-duration-quick) var(--hk-ease-snap);
 }
-a:hover {
-  border-bottom-color: var(--hk-halogen);
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    border-bottom-color: var(--hk-halogen);
+  }
 }
 
 hr {
@@ -72,7 +95,6 @@ hr {
   font-weight: 600;
   letter-spacing: var(--hk-track-tight);
   line-height: var(--hk-leading-tight);
-  text-wrap: pretty;
   color: var(--hk-ink);
   margin: 0;
 }
@@ -255,14 +277,14 @@ hr {
   background-color: transparent;
   border: 0;
   border-radius: var(--hk-radius-full);
-  box-shadow: 0 0 0 2px var(--hk-halogen);
+  box-shadow: var(--hk-btn-ring,) 0 0 0 2px var(--hk-halogen);
   cursor: pointer;
   overflow: hidden;
   isolation: isolate;
   transition:
-    color var(--hk-duration-slow) var(--hk-ease-kinetic),
-    border-radius var(--hk-duration-slow) var(--hk-ease-kinetic),
-    box-shadow var(--hk-duration-slow) var(--hk-ease-kinetic),
+    color var(--hk-motion-morph) var(--hk-ease-kinetic),
+    border-radius var(--hk-motion-morph) var(--hk-ease-kinetic),
+    box-shadow var(--hk-motion-morph) var(--hk-ease-kinetic),
     transform var(--hk-duration-quick) var(--hk-ease-snap);
 }
 .hk-btn::before {
@@ -278,12 +300,12 @@ hr {
   opacity: 0;
   z-index: -1;
   transition:
-    transform var(--hk-duration-sweep) var(--hk-ease-kinetic),
-    opacity var(--hk-duration-sweep) var(--hk-ease-kinetic);
+    transform var(--hk-motion-fill) var(--hk-ease-kinetic),
+    opacity var(--hk-motion-fill) var(--hk-ease-kinetic);
 }
 .hk-btn__text {
   display: inline-block;
-  transition: transform var(--hk-duration-sweep) var(--hk-ease-kinetic);
+  transition: transform var(--hk-motion-fill) var(--hk-ease-kinetic);
 }
 .hk-btn__icon {
   display: block;
@@ -292,9 +314,9 @@ hr {
   height: var(--hk-icon-md);
   color: currentColor;
   transition:
-    transform var(--hk-duration-sweep) var(--hk-ease-kinetic),
-    opacity var(--hk-duration-sweep) var(--hk-ease-kinetic),
-    left var(--hk-duration-sweep) var(--hk-ease-kinetic);
+    transform var(--hk-motion-fill) var(--hk-ease-kinetic),
+    opacity var(--hk-motion-fill) var(--hk-ease-kinetic),
+    left var(--hk-motion-fill) var(--hk-ease-kinetic);
 }
 /* The lead glyph parks one full gutter outside the button and is centred on
    the optical axis, not on the text baseline. */
@@ -308,38 +330,48 @@ hr {
 .hk-btn__icon--trail {
   position: relative;
 }
-.hk-btn:hover {
-  color: var(--hk-contrast);
-  border-radius: var(--hk-radius-lg);
-  box-shadow: var(--hk-glow-accent);
+@media (hover: hover) and (pointer: fine) {
+  .hk-btn:hover {
+    color: var(--hk-contrast);
+    border-radius: var(--hk-radius-lg);
+    box-shadow: var(--hk-glow-accent);
+  }
 }
-.hk-btn:hover::before {
-  transform: translate(-50%, -50%) scale(22);
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .hk-btn:hover::before {
+    transform: translate(-50%, -50%) scale(22);
+    opacity: 1;
+  }
 }
-.hk-btn:hover .hk-btn__text {
-  transform: translateX(10px);
+@media (hover: hover) and (pointer: fine) {
+  .hk-btn:hover .hk-btn__text {
+    transform: translateX(10px);
+  }
 }
-.hk-btn:hover .hk-btn__icon--lead {
-  left: calc(var(--hk-btn-pad) * 0.5);
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .hk-btn:hover .hk-btn__icon--lead {
+    left: calc(var(--hk-btn-pad) * 0.5);
+    opacity: 1;
+  }
 }
-.hk-btn:hover .hk-btn__icon--trail {
-  transform: translateX(28px);
-  opacity: 0;
+@media (hover: hover) and (pointer: fine) {
+  .hk-btn:hover .hk-btn__icon--trail {
+    transform: translateX(28px);
+    opacity: 0;
+  }
 }
 .hk-btn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px var(--hk-halogen), 0 0 0 6px var(--hk-halogen-soft);
+  box-shadow: var(--hk-btn-ring,) 0 0 0 2px var(--hk-halogen), 0 0 0 6px var(--hk-halogen-soft);
 }
 .hk-btn:active {
-  transform: scale(0.96);
-  box-shadow: 0 0 0 4px var(--hk-halogen);
+  transform: scale(0.97);
+  box-shadow: var(--hk-btn-ring,) 0 0 0 4px var(--hk-halogen);
 }
 .hk-btn[disabled],
 .hk-btn:disabled {
   color: var(--hk-ink-dim);
-  box-shadow: 0 0 0 2px var(--hk-hairline);
+  box-shadow: var(--hk-btn-ring,) 0 0 0 2px var(--hk-hairline);
   cursor: not-allowed;
 }
 .hk-btn[disabled]::before,
@@ -351,10 +383,12 @@ hr {
   box-shadow: var(--hk-ring-hairline);
   background-color: var(--hk-surface-raised);
 }
-.hk-btn--secondary:hover {
-  color: var(--hk-ink);
-  border-radius: var(--hk-radius-lg);
-  box-shadow: inset 0 0 0 1px var(--hk-halogen), 0 0 18px var(--hk-halogen-soft);
+@media (hover: hover) and (pointer: fine) {
+  .hk-btn--secondary:hover {
+    color: var(--hk-ink);
+    border-radius: var(--hk-radius-lg);
+    box-shadow: inset 0 0 0 1px var(--hk-halogen), 0 0 18px var(--hk-halogen-soft);
+  }
 }
 .hk-btn--secondary::before { background-color: transparent; }
 
@@ -363,9 +397,11 @@ hr {
   box-shadow: none;
   background-color: transparent;
 }
-.hk-btn--ghost:hover {
-  color: var(--hk-halogen);
-  box-shadow: inset 0 0 0 1px var(--hk-halogen);
+@media (hover: hover) and (pointer: fine) {
+  .hk-btn--ghost:hover {
+    color: var(--hk-halogen);
+    box-shadow: inset 0 0 0 1px var(--hk-halogen);
+  }
 }
 .hk-btn--ghost::before { background-color: transparent; }
 .hk-btn--ghost.is-active,
@@ -376,9 +412,18 @@ hr {
   box-shadow: var(--hk-glow-accent-sm);
 }
 
+/* Klein: sichtbar 38 px, Trefferfläche 44 px. Der Rand ist durchsichtig und zählt zur Trefferfläche,
+   der Hintergrund endet davor (padding-box), Ringe liegen innen (--hk-btn-ring: inset), und ein
+   negativer Außenabstand gleicht den Rand aus – das Layout bleibt so groß wie vorher. Ein
+   Pseudo-Element ginge nicht: overflow: hidden für den Füll-Effekt schneidet es ab, auch beim Klicken. */
 .hk-btn--sm {
   --hk-btn-pad: 20px;
-  min-height: var(--hk-control-sm);
+  --hk-btn-hit: calc((var(--min-touch, 44px) - var(--hk-control-sm)) / 2);
+  --hk-btn-ring: inset;
+  min-height: calc(var(--hk-control-sm) + 2 * var(--hk-btn-hit));
+  margin-block: calc(-1 * var(--hk-btn-hit));
+  border: var(--hk-btn-hit) solid transparent;
+  background-clip: padding-box;
   font-size: var(--hk-text-sm);
 }
 .hk-btn--lg {
@@ -397,7 +442,10 @@ hr {
   width: var(--hk-control-md);
   padding: 0;
 }
-.hk-btn--sm.hk-btn--icon { width: var(--hk-control-sm); }
+.hk-btn--sm.hk-btn--icon {
+  width: calc(var(--hk-control-sm) + 2 * var(--hk-btn-hit));
+  margin-inline: calc(-1 * var(--hk-btn-hit));
+}
 .hk-btn--lg.hk-btn--icon { width: var(--hk-control-lg); }
 
 /* =========================================================
@@ -410,11 +458,10 @@ hr {
 }
 .hk-field__label {
   font-family: var(--hk-font-sans);
-  font-size: var(--hk-text-xs);
+  font-size: var(--hk-text-sm);
   font-weight: 600;
-  letter-spacing: var(--hk-track-wide);
-  text-transform: uppercase;
-  color: var(--hk-ink-muted);
+  line-height: var(--hk-leading-snug);
+  color: var(--hk-ink);
 }
 .hk-input {
   appearance: none;
@@ -431,11 +478,13 @@ hr {
   box-shadow: var(--hk-ring-hairline);
   caret-color: var(--hk-halogen);
   transition:
-    box-shadow var(--hk-duration-base) var(--hk-ease-kinetic),
+    box-shadow var(--hk-motion-move) var(--hk-ease-kinetic),
     background-color var(--hk-duration-quick) var(--hk-ease-snap);
 }
 .hk-input::placeholder { color: var(--hk-ink-dim); }
-.hk-input:hover { box-shadow: var(--hk-ring-strong); }
+@media (hover: hover) and (pointer: fine) {
+  .hk-input:hover { box-shadow: var(--hk-ring-strong); }
+}
 .hk-input:focus,
 .hk-input:focus-visible {
   outline: none;
@@ -487,8 +536,8 @@ hr {
   box-shadow: var(--hk-ring-hairline), var(--hk-lift-card);
   overflow: hidden;
   transition:
-    box-shadow var(--hk-duration-base) var(--hk-ease-kinetic),
-    transform var(--hk-duration-base) var(--hk-ease-kinetic);
+    box-shadow var(--hk-motion-move) var(--hk-ease-kinetic),
+    transform var(--hk-motion-move) var(--hk-ease-kinetic);
 }
 .hk-card::before {
   content: "";
@@ -498,13 +547,17 @@ hr {
   background: var(--hk-halogen);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform var(--hk-duration-slow) var(--hk-ease-kinetic);
+  transition: transform var(--hk-motion-morph) var(--hk-ease-kinetic);
 }
-.hk-card:hover {
-  box-shadow: inset 0 0 0 1px var(--hk-halogen-soft), var(--hk-lift-card), 0 0 24px var(--hk-halogen-ghost);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .hk-card:hover {
+    box-shadow: inset 0 0 0 1px var(--hk-halogen-soft), var(--hk-lift-card), 0 0 24px var(--hk-halogen-ghost);
+    transform: translateY(-2px);
+  }
 }
-.hk-card:hover::before { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) {
+  .hk-card:hover::before { transform: scaleX(1); }
+}
 
 .hk-card__icon {
   display: grid;
@@ -517,18 +570,20 @@ hr {
   border-radius: var(--hk-radius-md);
   box-shadow: var(--hk-ring-hairline);
   transition:
-    color var(--hk-duration-base) var(--hk-ease-kinetic),
-    background-color var(--hk-duration-base) var(--hk-ease-kinetic),
-    box-shadow var(--hk-duration-base) var(--hk-ease-kinetic);
+    color var(--hk-motion-move) var(--hk-ease-kinetic),
+    background-color var(--hk-motion-move) var(--hk-ease-kinetic),
+    box-shadow var(--hk-motion-move) var(--hk-ease-kinetic);
 }
 .hk-card__icon > * {
   width: var(--hk-icon-lg);
   height: var(--hk-icon-lg);
 }
-.hk-card:hover .hk-card__icon {
-  color: var(--hk-contrast);
-  background-color: var(--hk-halogen);
-  box-shadow: var(--hk-glow-accent-sm);
+@media (hover: hover) and (pointer: fine) {
+  .hk-card:hover .hk-card__icon {
+    color: var(--hk-contrast);
+    background-color: var(--hk-halogen);
+    box-shadow: var(--hk-glow-accent-sm);
+  }
 }
 .hk-card__title {
   font-family: var(--hk-font-display);
@@ -585,8 +640,8 @@ hr {
   box-shadow: var(--hk-ring-hairline);
   overflow: hidden;
   transition:
-    border-radius var(--hk-duration-slow) var(--hk-ease-kinetic),
-    box-shadow var(--hk-duration-base) var(--hk-ease-kinetic);
+    border-radius var(--hk-motion-morph) var(--hk-ease-kinetic),
+    box-shadow var(--hk-motion-move) var(--hk-ease-kinetic);
 }
 .hk-checkbox__box::before {
   content: "";
@@ -596,8 +651,8 @@ hr {
   transform: scale(0);
   border-radius: var(--hk-radius-full);
   transition:
-    transform var(--hk-duration-slow) var(--hk-ease-kinetic),
-    border-radius var(--hk-duration-slow) var(--hk-ease-kinetic);
+    transform var(--hk-motion-morph) var(--hk-ease-kinetic),
+    border-radius var(--hk-motion-morph) var(--hk-ease-kinetic);
 }
 .hk-checkbox__box::after {
   content: "";
@@ -611,11 +666,13 @@ hr {
   transform: translate(-55%, -75%) rotate(-45deg) scale(0);
   opacity: 0;
   transition:
-    transform var(--hk-duration-base) var(--hk-ease-kinetic) 120ms,
-    opacity var(--hk-duration-base) var(--hk-ease-kinetic) 120ms;
+    transform var(--hk-motion-move) var(--hk-ease-kinetic) calc(var(--hk-motion-move) * 0.3),
+    opacity var(--hk-motion-move) var(--hk-ease-kinetic) calc(var(--hk-motion-move) * 0.3);
 }
-.hk-checkbox:hover .hk-checkbox__box {
-  box-shadow: 0 0 0 1px var(--hk-halogen);
+@media (hover: hover) and (pointer: fine) {
+  .hk-checkbox:hover .hk-checkbox__box {
+    box-shadow: 0 0 0 1px var(--hk-halogen);
+  }
 }
 .hk-checkbox__input:focus-visible + .hk-checkbox__box {
   box-shadow: 0 0 0 2px var(--hk-halogen), 0 0 0 6px var(--hk-halogen-soft);
@@ -661,12 +718,14 @@ hr {
   border-radius: var(--hk-radius-full);
   cursor: pointer;
   transition:
-    color var(--hk-duration-base) var(--hk-ease-kinetic),
-    background-color var(--hk-duration-base) var(--hk-ease-kinetic),
-    border-radius var(--hk-duration-slow) var(--hk-ease-kinetic);
+    color var(--hk-motion-move) var(--hk-ease-kinetic),
+    background-color var(--hk-motion-move) var(--hk-ease-kinetic),
+    border-radius var(--hk-motion-morph) var(--hk-ease-kinetic);
 }
-.hk-tab:hover {
-  color: var(--hk-ink);
+@media (hover: hover) and (pointer: fine) {
+  .hk-tab:hover {
+    color: var(--hk-ink);
+  }
 }
 .hk-tab[aria-selected="true"],
 .hk-tab.is-active {
@@ -803,19 +862,22 @@ hr {
   opacity: 0;
   transition: opacity var(--hk-duration-quick) var(--hk-ease-snap);
 }
-.hk-row:hover .hk-row-actions,
 .hk-row:focus-within .hk-row-actions,
 .hk-row-actions:focus-within,
 .hk-row-actions[data-open="true"] {
   opacity: 1;
 }
+@media (hover: hover) and (pointer: fine) {
+  .hk-row:hover .hk-row-actions {
+    opacity: 1;
+  }
+}
 @media (hover: none), (pointer: coarse) {
   .hk-row-actions { opacity: 1; }
 }
 
-/* Mindest-Tippfläche: kleine Icon-Buttons wachsen auf Touch-Geräten auf 44px. */
+/* Mindest-Tippfläche für eigene Elemente außerhalb von .hk-btn (die kleinen Buttons haben sie seit 1.3 immer). */
 @media (pointer: coarse) {
-  .hk-btn--sm.hk-btn--icon,
   .hk-touch-target {
     min-width: var(--min-touch);
     min-height: var(--min-touch);
@@ -869,9 +931,12 @@ hr {
   border-radius: var(--hk-radius-lg);
   color: var(--hk-ink);
   text-decoration: none;
-  transition: border-color var(--hk-duration-quick) var(--hk-ease-snap), border-radius var(--hk-duration-slow) var(--hk-ease-kinetic);
+  transition: border-color var(--hk-duration-quick) var(--hk-ease-snap), border-radius var(--hk-motion-morph) var(--hk-ease-kinetic);
 }
-a.hk-badge:hover, button.hk-badge:hover { border-radius: var(--hk-radius-md); }
+@media (hover: hover) and (pointer: fine) {
+  a.hk-badge:hover,
+  button.hk-badge:hover { border-radius: var(--hk-radius-md); }
+}
 .hk-badge--tier-bronze { --hk-badge-tone: var(--tier-bronze); }
 .hk-badge--tier-silver { --hk-badge-tone: var(--tier-silver); }
 .hk-badge--tier-gold { --hk-badge-tone: var(--tier-gold); }

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.0 – 2026-12-27
+
+Regeln aus dem Designplan vom 27.12.2026, gelten für alle Produkte.
+
+- **Bewegung in zwei Klassen:** neues Token `hk-duration-work` (200 ms). Radius-Morph, Füll-Effekt, Karten-Lift, Tabs und Checkboxen laufen standardmäßig mit 200 ms statt 400–800 ms. Die bisherige Signaturbewegung (600/800 ms) gibt es mit `.hk-motion-signature` auf `<body>` oder einem Container – für öffentliche Seiten und besondere Momente.
+- **Hover nur mit Maus:** alle `:hover`-Regeln in `@media (hover: hover) and (pointer: fine)`. Am Handy bleibt nach dem Tippen kein Hover-Zustand mehr hängen.
+- **Kleine Buttons mit 44px Trefferfläche:** `.hk-btn--sm` und `.hk-btn--sm.hk-btn--icon` bleiben sichtbar 38 px, haben aber einen durchsichtigen 3-px-Rand, der mitklickt; ein negativer Außenabstand hält das Layout gleich. Ringe liegen bei kleinen Buttons innen. Die bisherige Touch-Vergrößerung kleiner Icon-Buttons entfällt.
+- `.hk-btn:active` drückt auf `scale(0.97)` (vorher 0.96).
+- **Überschriften** (`h1`–`h6`, `.hk-display-*`, `.hk-headline`) mit `text-wrap: balance`, Fließtext bleibt `pretty`.
+- **Feldbeschriftungen** (`.hk-field__label`) in normaler Schreibweise, 14 px, Farbe `hk-ink` statt Großbuchstaben in 12 px.
+- **Tabellen:** Zahlen in `table`, `td`, `th` gleich breit (`tabular-nums`).
+- README: Regeln für Bewegung, Hover, Überschriften, Formulare, Gruppenabstand, verschachtelte Ecken und Fluchtlinien.
+
 ## 1.2.0 – 2026-12-26
 
 - **Badge-Stufen** für alle Produkte gleich: `tier-bronze` #C8834B, `tier-silver` #C9D0DA, `tier-gold` #E8B54A (wärmer als `caution`), `tier-platinum` #C7B8FF. Alle ab 4,9:1 auf jeder Fläche, aber nur für Rand, Icon und Stufen-Chip.

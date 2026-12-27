@@ -170,6 +170,7 @@
   --hk-ease-kinetic: cubic-bezier(0.23, 1, 0.32, 1);
   --hk-ease-snap: cubic-bezier(0.4, 0, 0.2, 1);
   --hk-duration-quick: 200ms;
+  --hk-duration-work: 200ms;
   --hk-duration-base: 400ms;
   --hk-duration-slow: 600ms;
   --hk-duration-sweep: 800ms;
