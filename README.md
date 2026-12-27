@@ -103,6 +103,22 @@ Gelten für alle Oberflächen: Esportshub, Esports Central (Web + App), Admin-Pa
 | **Badges** | Stufe immer als Text (`.hk-badge__tier`), Farbe nur zusätzlich über `tier-*`. Kein Gesamt-Level, keine Rangliste. |
 | **Farben** | Nur Tokens, keine festen Hex-Werte im Code (Ausnahme: Druckvorlagen, Ausweis nach `src/AUSWEIS.md`). |
 
+## UX-Gesetze (ab 1.3.1)
+
+Neun bekannte Gesetze der Interaktionsgestaltung, übersetzt in Regeln für Hub (Arbeitswerkzeug) und Central (Community-Plattform). Sie ergänzen die UI/UX-Regeln oben; bei Widerspruch gelten die Regeln oben.
+
+| Gesetz | Bedeutet | Regel für uns |
+| --- | --- | --- |
+| **Jakob** | Menschen verbringen die meiste Zeit auf anderen Seiten und erwarten dieselben Muster. | Logo oben links führt zur Startseite, Konto oben rechts, Suche mit Lupe, Einstellungen mit Zahnrad. Zeilenaktionen rechts, Speichern unten rechts im Formular, Abbrechen links daneben. Gewohnte Wörter („Speichern", „Abmelden"), keine eigenen Begriffe für Standardaktionen. |
+| **Hick** | Je mehr Auswahl, desto länger dauert die Entscheidung. | Ein Hauptknopf pro Abschnitt. Hauptnavigation höchstens 7 Punkte, mehr gruppieren. Auswahllisten ab 8 Einträgen mit Suche (Combobox). Seltene Optionen hinter „Erweitert" bzw. einen Aufklapper. Sinnvolle Vorbelegung statt leerer Felder. |
+| **Fitts** | Große, nahe Ziele trifft man schneller. | Trefferfläche ≥ 44 px (siehe oben). Ganze Karte/Zeile klickbar, wenn sie zu einem Ziel führt. Am Handy die Hauptaktion unten erreichbar (fixierte Leiste bei langen Seiten). Zerstörende Aktionen räumlich weg vom Hauptknopf und nie direkt daneben. |
+| **Von Restorff** | Was sich abhebt, wird gesehen und erinnert. | Pro Ansicht genau ein Element in der Akzentfarbe hervorheben (Hauptknopf oder „Neu"). Hervorhebung nur für Wichtiges: offene Zahlungen, Fehler, neue Abzeichen. Nicht mehrere Dinge gleichzeitig „laut" machen; Farbe nie allein, immer mit Text. |
+| **Doherty** | Unter 400 ms Antwortzeit bleiben Menschen im Fluss. | Sichtbare Reaktion innerhalb von 100 ms (Gedrückt-Zustand, Knopf sperren, optimistisch umschalten). Ab 400 ms Ladegerüst statt Spinner im leeren Raum. Navigation vorladen (Link-Prefetch), Listen paginieren statt alles zu laden. Optimistische Änderungen bei Fehler sichtbar zurücknehmen. |
+| **Miller** | Das Arbeitsgedächtnis hält etwa 7 ± 2 Dinge. | Inhalte in Gruppen von höchstens 5–9 Einträgen gliedern (Formular-Abschnitte, Navigationsgruppen, Tabs). Lange Nummern gegliedert anzeigen (IBAN in 4er-Blöcken, Telefonnummer, Mitgliedsnummer). Nichts verlangen, was man sich aus einem vorigen Schritt merken muss – Werte wieder anzeigen. |
+| **Goal-Gradient** | Je näher das Ziel, desto mehr Einsatz. | Mehrstufige Abläufe zeigen Schritt und Gesamtzahl („Schritt 2 von 4"). Fortschritt startet mit dem, was schon erledigt ist (Einrichtung, Profil). Abzeichen zeigen den nächsten Schritt („2 von 3 LANs"). Keine erfundenen Fristen. |
+| **Ästhetik-Benutzbarkeit** | Gepflegtes Aussehen lässt Oberflächen benutzbarer wirken – und verdeckt Probleme. | Konsequent Tokens und Komponenten aus diesem System, keine Einzelfarben. Gleiche Dinge sehen überall gleich aus. In Tests nicht nur auf den Eindruck achten: echte Aufgaben mit echten Daten durchspielen. |
+| **Höhepunkt-Ende** | Erinnert werden der stärkste Moment und das Ende. | Höhepunkte bewusst gestalten (neues Abzeichen, LAN-Anmeldung bestätigt, Check-in, Turniersieg) – dort ist die Signaturbewegung erlaubt. Jeder Ablauf endet mit einer klaren Erfolgsseite oder -meldung samt nächstem Schritt, nicht im Nichts. Fehler am Ende eines Ablaufs besonders freundlich und mit Ausweg. |
+
 ## Änderungen
 
 1. `src/tokens.json` (bzw. `src/components.css`) ändern – nie `dist/` von Hand.

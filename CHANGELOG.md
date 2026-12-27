@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 – 2026-12-27
+
+- README: neuer Abschnitt „UX-Gesetze“ (Jakob, Hick, Fitts, Von Restorff, Doherty, Miller, Goal-Gradient, Ästhetik-Benutzbarkeit, Höhepunkt-Ende) mit konkreten Regeln für Hub und Central. Keine Änderung an Tokens oder CSS.
+
 ## 1.3.0 – 2026-12-27
 
 Regeln aus dem Designplan vom 27.12.2026, gelten für alle Produkte.
