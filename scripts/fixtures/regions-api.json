@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "country": "AT",
+  "regions": [
+    { "key": "wien", "de": "Wien", "en": "Vienna" },
+    { "key": "niederoesterreich", "de": "Niederösterreich", "en": "Lower Austria" },
+    { "key": "oberoesterreich", "de": "Oberösterreich", "en": "Upper Austria" },
+    { "key": "steiermark", "de": "Steiermark", "en": "Styria" },
+    { "key": "kaernten", "de": "Kärnten", "en": "Carinthia" },
+    { "key": "salzburg", "de": "Salzburg", "en": "Salzburg" },
+    { "key": "tirol", "de": "Tirol", "en": "Tyrol" },
+    { "key": "vorarlberg", "de": "Vorarlberg", "en": "Vorarlberg" },
+    { "key": "burgenland", "de": "Burgenland", "en": "Burgenland" }
+  ],
+  "abroad": { "key": "ausland", "de": "Ausland", "en": "Abroad" }
+}

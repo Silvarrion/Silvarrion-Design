@@ -17,7 +17,7 @@ export function createGames(catalog) {
     if (slugOrName && typeof slugOrName === "object") return slugOrName;
     const q = norm(slugOrName);
     if (!q) return null;
-    return GAMES.find((g) => g.key === slugOrName || (g.slugs ?? []).some((s) => norm(s) === q) || (g.names ?? []).some((n) => norm(n) === q) || norm(g.name) === q) ?? null;
+    return GAMES.find((g) => g.key === slugOrName || g.slug === slugOrName || (g.slugs ?? []).some((s) => norm(s) === q) || (g.names ?? []).some((n) => norm(n) === q) || norm(g.name) === q) ?? null;
   }
 
   /** Spielfarbe (#rrggbb) aus dem Katalog; null = unbekanntes Spiel oder keine Farbe → Akzentfarbe der App. */

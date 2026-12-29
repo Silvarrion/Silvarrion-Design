@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 – 2026-12-29
+
+- Neu: `silvarrion-design/regions` – die österreichischen Bundesländer (`REGIONS`, `REGION_KEYS`, `ABROAD`, `isRegion`, `regionLabel`) als gemeinsame Liste für Hub und Central (ersetzt `src/lib/regions.ts` in beiden Repos). Quelle ist die esports-core-api (`GET /api/v1/public/regions`); ein Test prüft, dass beide gleich sind.
+- Spiele-Katalog Version 2: Typen um `slug`, `kind`, `platform`, `sortNo`, `active` und `roles` erweitert; `trademark`/`source` dürfen `null` sein. `findGame()` findet ein Spiel auch über `slug`.
+
 ## 1.4.3 – 2026-12-29
 
 - Spielfarben zentral: Der Katalog liefert `color` (#rrggbb) je Spiel, `games.gameColor(slugOrName)` gibt sie geprüft zurück (`null` → Akzentfarbe der App). Damit haben Hub, Central, WordPress-Plugin und App dieselben Farben; eigene Farbtabellen nur noch als Rückfall, falls der Katalog nicht erreichbar ist.

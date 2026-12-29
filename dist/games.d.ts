@@ -1,7 +1,10 @@
 export type RankTier = { key: string; name: string; aliases?: string[]; divisions: string[]; color: string; icon: string | null; iconMono?: boolean; divisionIcons?: Record<string, string> };
+export type GameRole = { slug: string; name: string; sortNo: number };
 export type Game = {
   key: string; name: string; short: string; color?: string; publisher: string; slugs: string[]; names: string[];
-  trademark: string; source: string; logo: string | null; logoMono?: boolean;
+  trademark: string | null; source: string | null; logo: string | null; logoMono?: boolean;
+  /** Ab Katalog-Version 2: Kürzel wie in Hub/Central-DB, Art, Plattform, Sortierung, aktiv, Standardrollen. */
+  slug?: string; kind?: "esport" | "casual"; platform?: "pc" | "console" | "mobile" | "cross"; sortNo?: number; active?: boolean; roles?: GameRole[];
   ranks: { system: string; tiers: RankTier[] } | null;
 };
 export type GamesCatalog = { version: number; notice: string; games: Game[] };

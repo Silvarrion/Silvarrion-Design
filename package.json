@@ -1,6 +1,6 @@
 {
   "name": "silvarrion-design",
-  "version": "1.4.3",
+  "version": "1.5.0",
   "description": "Design-Tokens, Komponenten-CSS und Schriften aller Silvarrion-Projekte",
   "license": "MIT",
   "type": "module",
@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test scripts/games.test.mjs"
+    "test": "node --test scripts/games.test.mjs scripts/regions.test.mjs"
   },
   "files": [
     "dist",
@@ -31,6 +31,10 @@
     "./games": {
       "types": "./dist/games.d.ts",
       "default": "./dist/games.js"
+    },
+    "./regions": {
+      "types": "./dist/regions.d.ts",
+      "default": "./dist/regions.js"
     }
   }
 }

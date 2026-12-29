@@ -242,4 +242,6 @@ console.log("dist/:", [...Object.keys(out), "tokens.json"].join(", "));
 // --- Spiele & Ränge (1.4.0): nur Logik (Daten + Bilder kommen aus der esports-core-api)
 copyFileSync(src("games-lib.js"), dist("games.js"));
 copyFileSync(src("games.d.ts"), dist("games.d.ts"));
-console.log("dist/: games.js, games.d.ts");
+copyFileSync(src("regions-lib.js"), dist("regions.js"));
+copyFileSync(src("regions.d.ts"), dist("regions.d.ts"));
+console.log("dist/: games.js, games.d.ts, regions.js, regions.d.ts");
