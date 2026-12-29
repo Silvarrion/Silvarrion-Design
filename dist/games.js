@@ -36,6 +36,8 @@ export function createGames(catalog) {
           order: ti * 10 + di,
           color: t.color,
           icon: (d && t.divisionIcons?.[d]) || t.icon || null,
+          // einfarbiges SVG (currentColor): als CSS-Maske in der Textfarbe zeichnen, nicht als <img>
+          iconMono: !!((d && t.divisionIcons?.[d]) ? false : t.iconMono),
         });
       });
     });

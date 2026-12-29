@@ -133,6 +133,7 @@ const r = g && games.parseRank(g, player.rankLabel); // { label: "Gold III", ord
 games.rankOptions(g);                                // Auswahl „Rang ab …“, niedrig → hoch
 ```
 
+- `logoMono`/`iconMono` = einfarbiges SVG (`currentColor`): nicht als `<img>`, sondern als Maske zeichnen: `<span role="img" aria-label={name} style={{ maskImage: `url(${src})`, WebkitMaskImage: `url(${src})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center", backgroundColor: "currentColor" }} />` – nimmt dann die Textfarbe an (hell im Dark Mode).
 - `logo` bzw. `icon` sind absolute URLs auf `https://assets.silvarrion.at/…` oder `null` → neutrale Darstellung: Spielkürzel (`short`) bzw. Rangname als Chip in der Stufenfarbe, gleiche Größe wie das Bild.
 - Bilder werden im Admin-Bereich hochgeladen (Spiele & Ränge). Nie nachzeichnen, umfärben oder beschneiden; Mindestgröße und Schutzraum laut Brand-Kit (`object-fit: contain`).
 - CSP der Apps: `img-src` um `https://assets.silvarrion.at` ergänzen; Next.js `images.remotePatterns` ebenso.

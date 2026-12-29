@@ -1,11 +1,11 @@
-export type RankTier = { key: string; name: string; aliases?: string[]; divisions: string[]; color: string; icon: string | null; divisionIcons?: Record<string, string> };
+export type RankTier = { key: string; name: string; aliases?: string[]; divisions: string[]; color: string; icon: string | null; iconMono?: boolean; divisionIcons?: Record<string, string> };
 export type Game = {
   key: string; name: string; short: string; publisher: string; slugs: string[]; names: string[];
-  trademark: string; source: string; logo: string | null;
+  trademark: string; source: string; logo: string | null; logoMono?: boolean;
   ranks: { system: string; tiers: RankTier[] } | null;
 };
 export type GamesCatalog = { version: number; notice: string; games: Game[] };
-export type RankOption = { key: string; label: string; tier: string; division: string | null; order: number; color: string; icon: string | null };
+export type RankOption = { key: string; label: string; tier: string; division: string | null; order: number; color: string; icon: string | null; iconMono: boolean };
 export type Games = {
   games: Game[]; notice: string;
   findGame(slugOrName: string | Game | null | undefined): Game | null;

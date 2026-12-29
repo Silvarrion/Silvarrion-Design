@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.2 – 2026-12-29
+
+- Einfarbige Logos/Abzeichen: Der Katalog meldet `logoMono` bzw. `iconMono`, wenn ein SVG seine Farbe über `currentColor` bezieht. `rankOptions`/`parseRank` geben `iconMono` mit. Solche Bilder als CSS-Maske in der Textfarbe zeichnen (`mask: url(…) center / contain no-repeat; background-color: currentColor`) – als `<img>` würden sie schwarz.
+
 ## 1.4.1 – 2026-12-29
 
 - Bereinigt die zwei unterschiedlichen 1.4.0-Stände: `silvarrion-design/games` enthält **keine Daten** mehr (kein `GAMES`/`NOTICE`, kein Bilder-Kopierskript). Spiele, Rangleitern und Bilder kommen aus der esports-core-api.
