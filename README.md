@@ -121,20 +121,23 @@ Neun bekannte Gesetze der Interaktionsgestaltung, übersetzt in Regeln für Hub 
 
 ## Spiele & Ränge (ab 1.4.0)
 
-```ts
-import { findGame, rankOptions, parseRank, compareRank, assetUrl, legalLines } from "silvarrion-design/games";
+Daten und Bilder liegen **zentral** in der esports-core-api; das Paket bringt nur die Logik mit.
 
-const g = findGame(player.gameSlug);              // Slug aus dem Central-Katalog, Key oder Name
-const r = g && parseRank(g, player.rankLabel);    // { label: "Gold III", order, color, icon }
-const logo = assetUrl("/games", g?.logo ?? null); // null → neutrale Darstellung
-rankOptions(g);                                   // Auswahlliste „Rang ab …“, niedrig → hoch
+```ts
+import { createGames, GAMES_URL } from "silvarrion-design/games";
+
+const catalog = await fetch(GAMES_URL, { next: { revalidate: 300 } }).then((r) => r.json()); // serverseitig cachen
+const games = createGames(catalog);
+const g = games.findGame(player.gameSlug);          // Slug aus dem Central-Katalog, Key oder Name
+const r = g && games.parseRank(g, player.rankLabel); // { label: "Gold III", order, color, icon }
+games.rankOptions(g);                                // Auswahl „Rang ab …“, niedrig → hoch
 ```
 
-- Bilder: `predev`/`prebuild` → `node node_modules/silvarrion-design/scripts/copy-games.mjs public/games`.
-- Logos und Abzeichen nie nachzeichnen, umfärben oder beschneiden; Mindestgröße und Schutzraum laut Brand-Kit.
-- Ohne Datei: Spielkürzel (`short`) bzw. Rangname mit Stufenfarbe als Chip – gleiche Größe wie das Bild.
-- Seite Rechtliches/Impressum: `legalLines()` ausgeben (nur Spiele, deren Bilder genutzt werden), bei Riot-Titeln zusätzlich Riots Pflichthinweis.
-- Neue Spiele/Ränge: `src/games.json` ergänzen, `npm run build`, `npm test`.
+- `logo` bzw. `icon` sind absolute URLs auf `https://assets.silvarrion.at/…` oder `null` → neutrale Darstellung: Spielkürzel (`short`) bzw. Rangname als Chip in der Stufenfarbe, gleiche Größe wie das Bild.
+- Bilder werden im Admin-Bereich hochgeladen (Spiele & Ränge). Nie nachzeichnen, umfärben oder beschneiden; Mindestgröße und Schutzraum laut Brand-Kit (`object-fit: contain`).
+- CSP der Apps: `img-src` um `https://assets.silvarrion.at` ergänzen; Next.js `images.remotePatterns` ebenso.
+- Seite Rechtliches/Impressum: `games.legalLines()` (nur Spiele mit Bildern), bei Riot-Titeln zusätzlich Riots Pflichthinweis.
+- Neue Spiele/Rangleitern: in der esports-core-api (`app/domains/games/catalog.json`).
 
 ## Änderungen
 

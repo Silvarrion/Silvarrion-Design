@@ -15,9 +15,7 @@
     "dist",
     "fonts",
     "src/AUSWEIS.md",
-    "LICENSE",
-    "scripts/copy-games.mjs",
-    "games/README.md"
+    "LICENSE"
   ],
   "exports": {
     "./tokens.css": "./dist/tokens.css",
@@ -33,11 +31,6 @@
     "./games": {
       "types": "./dist/games.d.ts",
       "default": "./dist/games.js"
-    },
-    "./games.json": "./dist/games.json",
-    "./games/*": "./dist/games/*"
-  },
-  "bin": {
-    "silvarrion-design-copy-games": "scripts/copy-games.mjs"
+    }
   }
 }

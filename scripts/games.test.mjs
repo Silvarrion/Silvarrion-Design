@@ -1,7 +1,12 @@
 // node --test scripts/  (nach npm run build)
 import test from "node:test";
 import assert from "node:assert/strict";
-import { GAMES, findGame, parseRank, rankOptions, compareRank, assetUrl, legalLines } from "../dist/games.js";
+import { readFileSync } from "node:fs";
+import { createGames } from "../dist/games.js";
+
+// Beispiel = Katalog der esports-core-api (app/domains/games/catalog.json); logo/icon wie aus der API (URL oder null)
+const sample = JSON.parse(readFileSync(new URL("./fixtures/games.sample.json", import.meta.url)));
+const { games: GAMES, findGame, parseRank, rankOptions, compareRank, legalLines } = createGames(sample);
 
 test("Spiel finden über Slug, Key, Name", () => {
   assert.equal(findGame("rainbow-six")?.key, "r6siege");
@@ -50,13 +55,23 @@ test("LoL, Valorant, Rocket League", () => {
   assert.equal(parseRank("overwatch", "Gold 1"), null);
 });
 
-test("Bildpfade und Rechtliches", () => {
-  assert.equal(assetUrl("/games/", "games/r6siege/logo.svg"), "/games/r6siege/logo.svg");
-  assert.equal(assetUrl("https://esportscentral.gg/games", null), null);
-  for (const g of GAMES) {
-    assert.ok(g.trademark && g.publisher);
-    assert.ok(g.logo === null || g.logo.startsWith(`games/${g.key}/`));
-  }
-  assert.ok(Array.isArray(legalLines()));
-  assert.ok(legalLines(false).length === GAMES.length + 1);
+test("Bilder und Rechtliches", () => {
+  for (const g of GAMES) assert.ok(g.trademark && g.publisher);
+  assert.deepEqual(legalLines(), []);                                   // ohne Bilder keine Markenzeilen
+  assert.equal(legalLines(false).length, GAMES.length + 1);
+  const withLogo = createGames({ ...sample, games: sample.games.map((g) => g.key === "r6siege"
+    ? { ...g, logo: "https://assets.silvarrion.at/games/r6siege/logo.1a2b3c4d.svg",
+        ranks: { ...g.ranks, tiers: g.ranks.tiers.map((t) => t.key === "gold" ? { ...t, icon: "https://a/gold.png", divisionIcons: { III: "https://a/gold-iii.png" } } : t) } }
+    : g) });
+  assert.equal(withLogo.legalLines().length, 2);
+  assert.equal(withLogo.parseRank("r6siege", "Gold III").icon, "https://a/gold-iii.png");
+  assert.equal(withLogo.parseRank("r6siege", "Gold II").icon, "https://a/gold.png");
+  assert.equal(withLogo.parseRank("r6siege", "Silver II").icon, null);
+});
+
+test("leerer oder fehlender Katalog", () => {
+  const empty = createGames(null);
+  assert.equal(empty.findGame("cs2"), null);
+  assert.deepEqual(empty.rankOptions("cs2"), []);
+  assert.equal(empty.parseRank("cs2", "Level 5"), null);
 });

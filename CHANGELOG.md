@@ -2,10 +2,8 @@
 
 ## 1.4.0 – 2026-12-29
 
-- **Spiele & Ränge:** neuer Export `silvarrion-design/games` mit Spiel-Katalog (R6 Siege X, CS2/FACEIT, LoL, VALORANT, Rocket League, Overwatch 2), Rangleitern in der richtigen Reihenfolge und Hilfsfunktionen `findGame`, `rankOptions`, `parseRank` („Gold III“, „lvl 10“, „GC2“ …), `compareRank`, `assetUrl`, `legalLines`. Damit gehen Filter wie „Rang ab Gold“.
-- **Offizielle Logos/Rang-Abzeichen:** Ablage unter `games/<key>/logo.svg|png` und `games/<key>/ranks/<rang>.png` (Dateien aus den Press-/Brand-Kits, unverändert). Der Build kopiert sie nach `dist/games/`; fehlt eine Datei, ist der Pfad `null` und die Apps zeigen die neutrale Darstellung (Name + Stufenfarbe).
-- `scripts/copy-games.mjs` (auch als `silvarrion-design-copy-games`) kopiert die Bilder in den `public`-Ordner einer App.
-- Markenhinweise je Spiel (`trademark`) und allgemeiner Hinweis (`NOTICE`) für die Seite Rechtliches.
+- **Spiele & Ränge:** neuer Export `silvarrion-design/games` mit `createGames(katalog)` → `findGame`, `rankOptions`, `parseRank` („Gold III“, „lvl 10“, „GC2“ …), `compareRank`, `legalLines`. Damit gehen Filter wie „Rang ab Gold“.
+- **Keine Daten im Paket:** Spiele, Rangleitern und Bilder kommen zentral aus der esports-core-api (`GET /api/v1/public/games`, Konstante `GAMES_URL`). Die offiziellen Logos/Abzeichen lädt der Betreiber im Admin-Bereich hoch; ausgeliefert werden sie von `assets.silvarrion.at`. `logo`/`icon` sind absolute URLs oder `null` (dann neutrale Darstellung).
 
 ## 1.3.1 – 2026-12-27
 
