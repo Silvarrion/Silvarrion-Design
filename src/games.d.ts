@@ -16,3 +16,7 @@ export type Games = {
 };
 export declare function createGames(catalog: GamesCatalog | null | undefined): Games;
 export declare const GAMES_URL: string;
+/** Einzelfunktionen für ein bereits geladenes Spiel-Objekt (ohne Katalog). */
+export declare function rankOptions(game: Game | null | undefined): RankOption[];
+export declare function parseRank(game: Game | null | undefined, label: string | null | undefined): RankOption | null;
+export declare function compareRank(game: Game | null | undefined, a: string, b: string): -1 | 0 | 1 | null;

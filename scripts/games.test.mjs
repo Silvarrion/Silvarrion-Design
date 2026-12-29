@@ -40,6 +40,8 @@ test("CS2 FACEIT-Level", () => {
   assert.equal(parseRank("cs2", "Challenger").key, "challenger");
   assert.equal(compareRank("cs2", "Level 10", "Level 9"), 1);
   assert.equal(parseRank("cs2", "Level 11"), null);
+  assert.equal(parseRank("cs2", "FACEIT Level 8 · 1.850 Elo").key, "level-8");
+  assert.equal(parseRank("r6siege", "Platin II").label, "Platinum II");
 });
 
 test("LoL, Valorant, Rocket League", () => {
@@ -74,4 +76,14 @@ test("leerer oder fehlender Katalog", () => {
   assert.equal(empty.findGame("cs2"), null);
   assert.deepEqual(empty.rankOptions("cs2"), []);
   assert.equal(empty.parseRank("cs2", "Level 5"), null);
+});
+
+test("Einzelfunktionen mit Spiel-Objekt", async () => {
+  const lib = await import("../dist/games.js");
+  const r6 = sample.games.find((g) => g.key === "r6siege");
+  assert.equal(lib.rankOptions(r6).length, 40);
+  assert.equal(lib.parseRank(r6, "Gold III").label, "Gold III");
+  assert.equal(lib.compareRank(r6, "Gold I", "Platinum V"), -1);
+  assert.deepEqual(lib.rankOptions(null), []);
+  assert.equal(lib.parseRank("r6siege", "Gold"), null);          // Slug ohne Katalog geht hier nicht
 });

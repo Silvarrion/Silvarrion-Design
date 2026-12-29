@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1 – 2026-12-29
+
+- Bereinigt die zwei unterschiedlichen 1.4.0-Stände: `silvarrion-design/games` enthält **keine Daten** mehr (kein `GAMES`/`NOTICE`, kein Bilder-Kopierskript). Spiele, Rangleitern und Bilder kommen aus der esports-core-api.
+- Neben `createGames(katalog)` und `GAMES_URL` gibt es `rankOptions`, `parseRank`, `compareRank` direkt für ein Spiel-Objekt aus dem Katalog.
+
 ## 1.4.0 – 2026-12-29
 
 - **Spiele & Ränge:** neuer Export `silvarrion-design/games` mit `createGames(katalog)` → `findGame`, `rankOptions`, `parseRank` („Gold III“, „lvl 10“, „GC2“ …), `compareRank`, `legalLines`. Damit gehen Filter wie „Rang ab Gold“.

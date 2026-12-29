@@ -46,7 +46,8 @@ export function createGames(catalog) {
   function parseRank(gameOrSlug, label) {
     const g = findGame(gameOrSlug);
     if (!g?.ranks || !label) return null;
-    let text = norm(label).replace(/^(faceit\s+)?(level|lvl|lv)\s*(\d+)$/, "level $3");
+    // „FACEIT Level 8 · 1.850 Elo“ (so liefert Esports Central Ränge) → nur der Teil vor „·“
+    let text = norm(String(label).split("·")[0]).replace(/^(faceit\s+)?(level|lvl|lv)\s*(\d+)$/, "level $3");
     if (g.key === "cs2" && /^\d+$/.test(text)) text = `level ${text}`;
     const tiers = g.ranks.tiers
       .map((t) => ({ t, names: [t.name, t.key.replace(/-/g, " "), ...(t.aliases ?? [])].map(norm) }))
@@ -82,3 +83,12 @@ export function createGames(catalog) {
 
 /** Standard-Adresse des Katalogs. */
 export const GAMES_URL = "https://api.silvarrion.at/api/v1/public/games";
+
+// Einzelfunktionen für ein bereits geladenes Spiel-Objekt (aus dem API-Katalog) – ohne Katalog nutzbar.
+const single = (game) => (game && typeof game === "object" ? createGames({ games: [game] }) : null);
+/** Ränge eines Spiel-Objekts von niedrig nach hoch. */
+export const rankOptions = (game) => single(game)?.rankOptions(game) ?? [];
+/** Freitext-Rang eines Spiel-Objekts → Rang oder null. */
+export const parseRank = (game, label) => single(game)?.parseRank(game, label) ?? null;
+/** Vergleich zweier Ränge eines Spiel-Objekts (−1/0/1); unbekannt → null. */
+export const compareRank = (game, a, b) => single(game)?.compareRank(game, a, b) ?? null;

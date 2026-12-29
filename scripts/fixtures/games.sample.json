@@ -7,21 +7,131 @@
       "name": "Rainbow Six Siege X",
       "short": "R6",
       "publisher": "Ubisoft",
-      "slugs": ["rainbow-six", "rainbow-six-siege", "rainbow-six-siege-x", "r6", "r6-siege", "r6s", "siege"],
-      "names": ["rainbow six siege", "rainbow six siege x", "tom clancy's rainbow six siege"],
+      "slugs": [
+        "rainbow-six",
+        "rainbow-six-siege",
+        "rainbow-six-siege-x",
+        "r6",
+        "r6-siege",
+        "r6s",
+        "siege"
+      ],
+      "names": [
+        "rainbow six siege",
+        "rainbow six siege x",
+        "tom clancy's rainbow six siege"
+      ],
       "trademark": "Tom Clancy's, Rainbow Six, das Soldier-Icon, Ubisoft und das Ubisoft-Logo sind Marken von Ubisoft Entertainment.",
       "source": "Offizielles Ubisoft-Press-/Brand-Kit zu Rainbow Six Siege X",
       "ranks": {
         "system": "Ranked",
         "tiers": [
-          { "key": "copper", "name": "Copper", "divisions": ["V", "IV", "III", "II", "I"], "color": "#B4673F" },
-          { "key": "bronze", "name": "Bronze", "divisions": ["V", "IV", "III", "II", "I"], "color": "#A87B4F" },
-          { "key": "silver", "name": "Silver", "divisions": ["V", "IV", "III", "II", "I"], "color": "#A7B1BC" },
-          { "key": "gold", "name": "Gold", "divisions": ["V", "IV", "III", "II", "I"], "color": "#D8A93B" },
-          { "key": "platinum", "name": "Platinum", "aliases": ["plat"], "divisions": ["V", "IV", "III", "II", "I"], "color": "#3FB8B0" },
-          { "key": "emerald", "name": "Emerald", "divisions": ["V", "IV", "III", "II", "I"], "color": "#2FA866" },
-          { "key": "diamond", "name": "Diamond", "aliases": ["dia"], "divisions": ["V", "IV", "III", "II", "I"], "color": "#8C6FE0" },
-          { "key": "champion", "name": "Champion", "aliases": ["champ"], "divisions": ["V", "IV", "III", "II", "I"], "color": "#C2185B" }
+          {
+            "key": "copper",
+            "name": "Copper",
+            "divisions": [
+              "V",
+              "IV",
+              "III",
+              "II",
+              "I"
+            ],
+            "color": "#B4673F"
+          },
+          {
+            "key": "bronze",
+            "name": "Bronze",
+            "divisions": [
+              "V",
+              "IV",
+              "III",
+              "II",
+              "I"
+            ],
+            "color": "#A87B4F"
+          },
+          {
+            "key": "silver",
+            "name": "Silver",
+            "divisions": [
+              "V",
+              "IV",
+              "III",
+              "II",
+              "I"
+            ],
+            "color": "#A7B1BC"
+          },
+          {
+            "key": "gold",
+            "name": "Gold",
+            "divisions": [
+              "V",
+              "IV",
+              "III",
+              "II",
+              "I"
+            ],
+            "color": "#D8A93B"
+          },
+          {
+            "key": "platinum",
+            "name": "Platinum",
+            "aliases": [
+              "plat",
+              "platin"
+            ],
+            "divisions": [
+              "V",
+              "IV",
+              "III",
+              "II",
+              "I"
+            ],
+            "color": "#3FB8B0"
+          },
+          {
+            "key": "emerald",
+            "name": "Emerald",
+            "divisions": [
+              "V",
+              "IV",
+              "III",
+              "II",
+              "I"
+            ],
+            "color": "#2FA866"
+          },
+          {
+            "key": "diamond",
+            "name": "Diamond",
+            "aliases": [
+              "dia"
+            ],
+            "divisions": [
+              "V",
+              "IV",
+              "III",
+              "II",
+              "I"
+            ],
+            "color": "#8C6FE0"
+          },
+          {
+            "key": "champion",
+            "name": "Champion",
+            "aliases": [
+              "champ"
+            ],
+            "divisions": [
+              "V",
+              "IV",
+              "III",
+              "II",
+              "I"
+            ],
+            "color": "#C2185B"
+          }
         ]
       }
     },
@@ -30,24 +140,89 @@
       "name": "Counter-Strike 2",
       "short": "CS2",
       "publisher": "Valve",
-      "slugs": ["cs2", "counter-strike-2", "counter-strike", "csgo", "cs-go"],
-      "names": ["counter-strike 2", "counter strike 2", "cs2"],
+      "slugs": [
+        "cs2",
+        "counter-strike-2",
+        "counter-strike",
+        "csgo",
+        "cs-go"
+      ],
+      "names": [
+        "counter-strike 2",
+        "counter strike 2",
+        "cs2"
+      ],
       "trademark": "Counter-Strike und das Counter-Strike-Logo sind Marken von Valve Corporation. FACEIT ist eine Marke der ESL FACEIT Group.",
       "source": "Valve (Counter-Strike-Logo) bzw. FACEIT-Brand-Kit (Level-Abzeichen)",
       "ranks": {
         "system": "FACEIT",
         "tiers": [
-          { "key": "level-1", "name": "Level 1", "divisions": [], "color": "#EEEEEE" },
-          { "key": "level-2", "name": "Level 2", "divisions": [], "color": "#1CE400" },
-          { "key": "level-3", "name": "Level 3", "divisions": [], "color": "#1CE400" },
-          { "key": "level-4", "name": "Level 4", "divisions": [], "color": "#FFC800" },
-          { "key": "level-5", "name": "Level 5", "divisions": [], "color": "#FFC800" },
-          { "key": "level-6", "name": "Level 6", "divisions": [], "color": "#FFC800" },
-          { "key": "level-7", "name": "Level 7", "divisions": [], "color": "#FFC800" },
-          { "key": "level-8", "name": "Level 8", "divisions": [], "color": "#FF6309" },
-          { "key": "level-9", "name": "Level 9", "divisions": [], "color": "#FF6309" },
-          { "key": "level-10", "name": "Level 10", "divisions": [], "color": "#FE1F00" },
-          { "key": "challenger", "name": "Challenger", "divisions": [], "color": "#FE1F00" }
+          {
+            "key": "level-1",
+            "name": "Level 1",
+            "divisions": [],
+            "color": "#EEEEEE"
+          },
+          {
+            "key": "level-2",
+            "name": "Level 2",
+            "divisions": [],
+            "color": "#1CE400"
+          },
+          {
+            "key": "level-3",
+            "name": "Level 3",
+            "divisions": [],
+            "color": "#1CE400"
+          },
+          {
+            "key": "level-4",
+            "name": "Level 4",
+            "divisions": [],
+            "color": "#FFC800"
+          },
+          {
+            "key": "level-5",
+            "name": "Level 5",
+            "divisions": [],
+            "color": "#FFC800"
+          },
+          {
+            "key": "level-6",
+            "name": "Level 6",
+            "divisions": [],
+            "color": "#FFC800"
+          },
+          {
+            "key": "level-7",
+            "name": "Level 7",
+            "divisions": [],
+            "color": "#FFC800"
+          },
+          {
+            "key": "level-8",
+            "name": "Level 8",
+            "divisions": [],
+            "color": "#FF6309"
+          },
+          {
+            "key": "level-9",
+            "name": "Level 9",
+            "divisions": [],
+            "color": "#FF6309"
+          },
+          {
+            "key": "level-10",
+            "name": "Level 10",
+            "divisions": [],
+            "color": "#FE1F00"
+          },
+          {
+            "key": "challenger",
+            "name": "Challenger",
+            "divisions": [],
+            "color": "#FE1F00"
+          }
         ]
       }
     },
@@ -56,23 +231,124 @@
       "name": "League of Legends",
       "short": "LoL",
       "publisher": "Riot Games",
-      "slugs": ["lol", "league-of-legends", "league"],
-      "names": ["league of legends"],
+      "slugs": [
+        "lol",
+        "league-of-legends",
+        "league"
+      ],
+      "names": [
+        "league of legends"
+      ],
       "trademark": "League of Legends und Riot Games sind Marken oder eingetragene Marken von Riot Games, Inc.",
       "source": "Riot Developer Portal (Data Dragon / Press Kit), nach Freigabe des Production-Keys",
       "ranks": {
         "system": "Ranked Solo/Duo",
         "tiers": [
-          { "key": "iron", "name": "Iron", "divisions": ["IV", "III", "II", "I"], "color": "#6B5E57" },
-          { "key": "bronze", "name": "Bronze", "divisions": ["IV", "III", "II", "I"], "color": "#A87B4F" },
-          { "key": "silver", "name": "Silver", "divisions": ["IV", "III", "II", "I"], "color": "#A7B1BC" },
-          { "key": "gold", "name": "Gold", "divisions": ["IV", "III", "II", "I"], "color": "#D8A93B" },
-          { "key": "platinum", "name": "Platinum", "aliases": ["plat"], "divisions": ["IV", "III", "II", "I"], "color": "#3FB8B0" },
-          { "key": "emerald", "name": "Emerald", "divisions": ["IV", "III", "II", "I"], "color": "#2FA866" },
-          { "key": "diamond", "name": "Diamond", "aliases": ["dia"], "divisions": ["IV", "III", "II", "I"], "color": "#6F8FE0" },
-          { "key": "master", "name": "Master", "divisions": [], "color": "#9C4FD6" },
-          { "key": "grandmaster", "name": "Grandmaster", "aliases": ["gm"], "divisions": [], "color": "#D6454F" },
-          { "key": "challenger", "name": "Challenger", "divisions": [], "color": "#3FA7E0" }
+          {
+            "key": "iron",
+            "name": "Iron",
+            "divisions": [
+              "IV",
+              "III",
+              "II",
+              "I"
+            ],
+            "color": "#6B5E57"
+          },
+          {
+            "key": "bronze",
+            "name": "Bronze",
+            "divisions": [
+              "IV",
+              "III",
+              "II",
+              "I"
+            ],
+            "color": "#A87B4F"
+          },
+          {
+            "key": "silver",
+            "name": "Silver",
+            "divisions": [
+              "IV",
+              "III",
+              "II",
+              "I"
+            ],
+            "color": "#A7B1BC"
+          },
+          {
+            "key": "gold",
+            "name": "Gold",
+            "divisions": [
+              "IV",
+              "III",
+              "II",
+              "I"
+            ],
+            "color": "#D8A93B"
+          },
+          {
+            "key": "platinum",
+            "name": "Platinum",
+            "aliases": [
+              "plat",
+              "platin"
+            ],
+            "divisions": [
+              "IV",
+              "III",
+              "II",
+              "I"
+            ],
+            "color": "#3FB8B0"
+          },
+          {
+            "key": "emerald",
+            "name": "Emerald",
+            "divisions": [
+              "IV",
+              "III",
+              "II",
+              "I"
+            ],
+            "color": "#2FA866"
+          },
+          {
+            "key": "diamond",
+            "name": "Diamond",
+            "aliases": [
+              "dia"
+            ],
+            "divisions": [
+              "IV",
+              "III",
+              "II",
+              "I"
+            ],
+            "color": "#6F8FE0"
+          },
+          {
+            "key": "master",
+            "name": "Master",
+            "divisions": [],
+            "color": "#9C4FD6"
+          },
+          {
+            "key": "grandmaster",
+            "name": "Grandmaster",
+            "aliases": [
+              "gm"
+            ],
+            "divisions": [],
+            "color": "#D6454F"
+          },
+          {
+            "key": "challenger",
+            "name": "Challenger",
+            "divisions": [],
+            "color": "#3FA7E0"
+          }
         ]
       }
     },
@@ -81,22 +357,117 @@
       "name": "VALORANT",
       "short": "VAL",
       "publisher": "Riot Games",
-      "slugs": ["valorant", "val"],
-      "names": ["valorant"],
+      "slugs": [
+        "valorant",
+        "val"
+      ],
+      "names": [
+        "valorant"
+      ],
       "trademark": "VALORANT und Riot Games sind Marken oder eingetragene Marken von Riot Games, Inc.",
       "source": "Riot Developer Portal (Press Kit / Content-API), nach Freigabe des Production-Keys",
       "ranks": {
         "system": "Competitive",
         "tiers": [
-          { "key": "iron", "name": "Iron", "divisions": ["1", "2", "3"], "color": "#6B5E57" },
-          { "key": "bronze", "name": "Bronze", "divisions": ["1", "2", "3"], "color": "#A87B4F" },
-          { "key": "silver", "name": "Silver", "divisions": ["1", "2", "3"], "color": "#A7B1BC" },
-          { "key": "gold", "name": "Gold", "divisions": ["1", "2", "3"], "color": "#D8A93B" },
-          { "key": "platinum", "name": "Platinum", "aliases": ["plat"], "divisions": ["1", "2", "3"], "color": "#3FB8B0" },
-          { "key": "diamond", "name": "Diamond", "aliases": ["dia"], "divisions": ["1", "2", "3"], "color": "#B07FE0" },
-          { "key": "ascendant", "name": "Ascendant", "aliases": ["asc"], "divisions": ["1", "2", "3"], "color": "#2FA866" },
-          { "key": "immortal", "name": "Immortal", "aliases": ["immo"], "divisions": ["1", "2", "3"], "color": "#D6454F" },
-          { "key": "radiant", "name": "Radiant", "divisions": [], "color": "#F2D16B" }
+          {
+            "key": "iron",
+            "name": "Iron",
+            "divisions": [
+              "1",
+              "2",
+              "3"
+            ],
+            "color": "#6B5E57"
+          },
+          {
+            "key": "bronze",
+            "name": "Bronze",
+            "divisions": [
+              "1",
+              "2",
+              "3"
+            ],
+            "color": "#A87B4F"
+          },
+          {
+            "key": "silver",
+            "name": "Silver",
+            "divisions": [
+              "1",
+              "2",
+              "3"
+            ],
+            "color": "#A7B1BC"
+          },
+          {
+            "key": "gold",
+            "name": "Gold",
+            "divisions": [
+              "1",
+              "2",
+              "3"
+            ],
+            "color": "#D8A93B"
+          },
+          {
+            "key": "platinum",
+            "name": "Platinum",
+            "aliases": [
+              "plat",
+              "platin"
+            ],
+            "divisions": [
+              "1",
+              "2",
+              "3"
+            ],
+            "color": "#3FB8B0"
+          },
+          {
+            "key": "diamond",
+            "name": "Diamond",
+            "aliases": [
+              "dia"
+            ],
+            "divisions": [
+              "1",
+              "2",
+              "3"
+            ],
+            "color": "#B07FE0"
+          },
+          {
+            "key": "ascendant",
+            "name": "Ascendant",
+            "aliases": [
+              "asc"
+            ],
+            "divisions": [
+              "1",
+              "2",
+              "3"
+            ],
+            "color": "#2FA866"
+          },
+          {
+            "key": "immortal",
+            "name": "Immortal",
+            "aliases": [
+              "immo"
+            ],
+            "divisions": [
+              "1",
+              "2",
+              "3"
+            ],
+            "color": "#D6454F"
+          },
+          {
+            "key": "radiant",
+            "name": "Radiant",
+            "divisions": [],
+            "color": "#F2D16B"
+          }
         ]
       }
     },
@@ -105,21 +476,111 @@
       "name": "Rocket League",
       "short": "RL",
       "publisher": "Psyonix / Epic Games",
-      "slugs": ["rocket-league", "rl"],
-      "names": ["rocket league"],
+      "slugs": [
+        "rocket-league",
+        "rl"
+      ],
+      "names": [
+        "rocket league"
+      ],
       "trademark": "Rocket League ist eine Marke von Psyonix LLC. Epic Games ist eine Marke von Epic Games, Inc.",
       "source": "Offizielles Rocket-League-Press-Kit",
       "ranks": {
         "system": "Competitive",
         "tiers": [
-          { "key": "bronze", "name": "Bronze", "divisions": ["I", "II", "III"], "color": "#A87B4F" },
-          { "key": "silver", "name": "Silver", "divisions": ["I", "II", "III"], "color": "#A7B1BC" },
-          { "key": "gold", "name": "Gold", "divisions": ["I", "II", "III"], "color": "#D8A93B" },
-          { "key": "platinum", "name": "Platinum", "aliases": ["plat"], "divisions": ["I", "II", "III"], "color": "#3FB8B0" },
-          { "key": "diamond", "name": "Diamond", "aliases": ["dia"], "divisions": ["I", "II", "III"], "color": "#4F7FE0" },
-          { "key": "champion", "name": "Champion", "aliases": ["champ"], "divisions": ["I", "II", "III"], "color": "#9C4FD6" },
-          { "key": "grand-champion", "name": "Grand Champion", "aliases": ["gc", "grand champ"], "divisions": ["I", "II", "III"], "color": "#D6454F" },
-          { "key": "supersonic-legend", "name": "Supersonic Legend", "aliases": ["ssl"], "divisions": [], "color": "#E8E8F0" }
+          {
+            "key": "bronze",
+            "name": "Bronze",
+            "divisions": [
+              "I",
+              "II",
+              "III"
+            ],
+            "color": "#A87B4F"
+          },
+          {
+            "key": "silver",
+            "name": "Silver",
+            "divisions": [
+              "I",
+              "II",
+              "III"
+            ],
+            "color": "#A7B1BC"
+          },
+          {
+            "key": "gold",
+            "name": "Gold",
+            "divisions": [
+              "I",
+              "II",
+              "III"
+            ],
+            "color": "#D8A93B"
+          },
+          {
+            "key": "platinum",
+            "name": "Platinum",
+            "aliases": [
+              "plat",
+              "platin"
+            ],
+            "divisions": [
+              "I",
+              "II",
+              "III"
+            ],
+            "color": "#3FB8B0"
+          },
+          {
+            "key": "diamond",
+            "name": "Diamond",
+            "aliases": [
+              "dia"
+            ],
+            "divisions": [
+              "I",
+              "II",
+              "III"
+            ],
+            "color": "#4F7FE0"
+          },
+          {
+            "key": "champion",
+            "name": "Champion",
+            "aliases": [
+              "champ"
+            ],
+            "divisions": [
+              "I",
+              "II",
+              "III"
+            ],
+            "color": "#9C4FD6"
+          },
+          {
+            "key": "grand-champion",
+            "name": "Grand Champion",
+            "aliases": [
+              "gc",
+              "grand champ"
+            ],
+            "divisions": [
+              "I",
+              "II",
+              "III"
+            ],
+            "color": "#D6454F"
+          },
+          {
+            "key": "supersonic-legend",
+            "name": "Supersonic Legend",
+            "aliases": [
+              "ssl"
+            ],
+            "divisions": [],
+            "color": "#E8E8F0"
+          }
         ]
       }
     },
@@ -128,8 +589,16 @@
       "name": "Overwatch 2",
       "short": "OW2",
       "publisher": "Blizzard Entertainment",
-      "slugs": ["overwatch", "overwatch-2", "ow2", "ow"],
-      "names": ["overwatch", "overwatch 2"],
+      "slugs": [
+        "overwatch",
+        "overwatch-2",
+        "ow2",
+        "ow"
+      ],
+      "names": [
+        "overwatch",
+        "overwatch 2"
+      ],
       "trademark": "Overwatch ist eine Marke von Blizzard Entertainment, Inc.",
       "source": "Offizielles Blizzard-Press-Kit zu Overwatch 2",
       "ranks": null
