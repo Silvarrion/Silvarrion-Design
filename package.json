@@ -1,6 +1,6 @@
 {
   "name": "silvarrion-design",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "description": "Design-Tokens, Komponenten-CSS und Schriften aller Silvarrion-Projekte",
   "license": "MIT",
   "type": "module",
@@ -8,13 +8,16 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/games.test.mjs"
   },
   "files": [
     "dist",
     "fonts",
     "src/AUSWEIS.md",
-    "LICENSE"
+    "LICENSE",
+    "scripts/copy-games.mjs",
+    "games/README.md"
   ],
   "exports": {
     "./tokens.css": "./dist/tokens.css",
@@ -26,6 +29,15 @@
       "default": "./dist/tailwind-preset.js"
     },
     "./tokens": "./dist/tokens.ts",
-    "./tokens.json": "./dist/tokens.json"
+    "./tokens.json": "./dist/tokens.json",
+    "./games": {
+      "types": "./dist/games.d.ts",
+      "default": "./dist/games.js"
+    },
+    "./games.json": "./dist/games.json",
+    "./games/*": "./dist/games/*"
+  },
+  "bin": {
+    "silvarrion-design-copy-games": "scripts/copy-games.mjs"
   }
 }

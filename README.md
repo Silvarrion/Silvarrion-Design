@@ -119,6 +119,23 @@ Neun bekannte Gesetze der Interaktionsgestaltung, übersetzt in Regeln für Hub 
 | **Ästhetik-Benutzbarkeit** | Gepflegtes Aussehen lässt Oberflächen benutzbarer wirken – und verdeckt Probleme. | Konsequent Tokens und Komponenten aus diesem System, keine Einzelfarben. Gleiche Dinge sehen überall gleich aus. In Tests nicht nur auf den Eindruck achten: echte Aufgaben mit echten Daten durchspielen. |
 | **Höhepunkt-Ende** | Erinnert werden der stärkste Moment und das Ende. | Höhepunkte bewusst gestalten (neues Abzeichen, LAN-Anmeldung bestätigt, Check-in, Turniersieg) – dort ist die Signaturbewegung erlaubt. Jeder Ablauf endet mit einer klaren Erfolgsseite oder -meldung samt nächstem Schritt, nicht im Nichts. Fehler am Ende eines Ablaufs besonders freundlich und mit Ausweg. |
 
+## Spiele & Ränge (ab 1.4.0)
+
+```ts
+import { findGame, rankOptions, parseRank, compareRank, assetUrl, legalLines } from "silvarrion-design/games";
+
+const g = findGame(player.gameSlug);              // Slug aus dem Central-Katalog, Key oder Name
+const r = g && parseRank(g, player.rankLabel);    // { label: "Gold III", order, color, icon }
+const logo = assetUrl("/games", g?.logo ?? null); // null → neutrale Darstellung
+rankOptions(g);                                   // Auswahlliste „Rang ab …“, niedrig → hoch
+```
+
+- Bilder: `predev`/`prebuild` → `node node_modules/silvarrion-design/scripts/copy-games.mjs public/games`.
+- Logos und Abzeichen nie nachzeichnen, umfärben oder beschneiden; Mindestgröße und Schutzraum laut Brand-Kit.
+- Ohne Datei: Spielkürzel (`short`) bzw. Rangname mit Stufenfarbe als Chip – gleiche Größe wie das Bild.
+- Seite Rechtliches/Impressum: `legalLines()` ausgeben (nur Spiele, deren Bilder genutzt werden), bei Riot-Titeln zusätzlich Riots Pflichthinweis.
+- Neue Spiele/Ränge: `src/games.json` ergänzen, `npm run build`, `npm test`.
+
 ## Änderungen
 
 1. `src/tokens.json` (bzw. `src/components.css`) ändern – nie `dist/` von Hand.

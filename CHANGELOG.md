@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0 – 2026-12-29
+
+- **Spiele & Ränge:** neuer Export `silvarrion-design/games` mit Spiel-Katalog (R6 Siege X, CS2/FACEIT, LoL, VALORANT, Rocket League, Overwatch 2), Rangleitern in der richtigen Reihenfolge und Hilfsfunktionen `findGame`, `rankOptions`, `parseRank` („Gold III“, „lvl 10“, „GC2“ …), `compareRank`, `assetUrl`, `legalLines`. Damit gehen Filter wie „Rang ab Gold“.
+- **Offizielle Logos/Rang-Abzeichen:** Ablage unter `games/<key>/logo.svg|png` und `games/<key>/ranks/<rang>.png` (Dateien aus den Press-/Brand-Kits, unverändert). Der Build kopiert sie nach `dist/games/`; fehlt eine Datei, ist der Pfad `null` und die Apps zeigen die neutrale Darstellung (Name + Stufenfarbe).
+- `scripts/copy-games.mjs` (auch als `silvarrion-design-copy-games`) kopiert die Bilder in den `public`-Ordner einer App.
+- Markenhinweise je Spiel (`trademark`) und allgemeiner Hinweis (`NOTICE`) für die Seite Rechtliches.
+
 ## 1.3.1 – 2026-12-27
 
 - README: neuer Abschnitt „UX-Gesetze“ (Jakob, Hick, Fitts, Von Restorff, Doherty, Miller, Goal-Gradient, Ästhetik-Benutzbarkeit, Höhepunkt-Ende) mit konkreten Regeln für Hub und Central. Keine Änderung an Tokens oder CSS.

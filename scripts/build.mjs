@@ -238,3 +238,51 @@ mkdirSync(join(root, "dist"), { recursive: true });
 for (const [f, s] of Object.entries(out)) writeFileSync(dist(f), s);
 copyFileSync(src("tokens.json"), dist("tokens.json"));
 console.log("dist/:", [...Object.keys(out), "tokens.json"].join(", "));
+
+// --- Spiele & Ränge (1.4.0): src/games.json + offizielle Dateien aus games/<key>/ → dist/games.json, dist/games.js, dist/games/
+{
+  const { existsSync, rmSync, statSync } = await import("node:fs");
+  const data = JSON.parse(readFileSync(src("games.json"), "utf8"));
+  const gdir = join(root, "games");
+  const outDir = join(root, "dist", "games");
+  rmSync(outDir, { recursive: true, force: true });
+  const missing = [];
+  const keys = new Set();
+  const pick = (dir, names) => names.find((n) => existsSync(join(gdir, dir, n)) && statSync(join(gdir, dir, n)).size > 0) ?? null;
+  const copy = (rel) => {
+    mkdirSync(dirname(join(outDir, rel)), { recursive: true });
+    copyFileSync(join(gdir, rel), join(outDir, rel));
+    return `games/${rel}`;
+  };
+  for (const g of data.games) {
+    if (keys.has(g.key)) throw new Error(`Spiel ${g.key} doppelt`);
+    keys.add(g.key);
+    for (const f of ["key", "name", "short", "publisher", "trademark", "source"]) if (!g[f]) throw new Error(`Spiel ${g.key}: ${f} fehlt`);
+    const logo = pick(g.key, ["logo.svg", "logo.png", "logo.webp"]);
+    g.logo = logo ? copy(`${g.key}/${logo}`) : null;
+    if (!logo) missing.push(`${g.key}/logo.svg|png`);
+    if (!g.ranks) continue;
+    const tk = new Set();
+    for (const t of g.ranks.tiers) {
+      if (tk.has(t.key)) throw new Error(`${g.key}: Rang ${t.key} doppelt`);
+      tk.add(t.key);
+      if (!/^#[0-9A-F]{6}$/i.test(t.color)) throw new Error(`${g.key}/${t.key}: Farbe ungültig`);
+      const icon = pick(`${g.key}/ranks`, [`${t.key}.svg`, `${t.key}.png`, `${t.key}.webp`]);
+      t.icon = icon ? copy(`${g.key}/ranks/${icon}`) : null;
+      if (!icon) missing.push(`${g.key}/ranks/${t.key}.png`);
+      const divIcons = {};
+      for (const d of t.divisions) {
+        const base = `${t.key}-${d.toLowerCase()}`;
+        const f = pick(`${g.key}/ranks`, [`${base}.svg`, `${base}.png`, `${base}.webp`]);
+        if (f) divIcons[d] = copy(`${g.key}/ranks/${f}`);
+      }
+      if (Object.keys(divIcons).length) t.divisionIcons = divIcons;
+    }
+  }
+  const lib = readFileSync(src("games-lib.js"), "utf8");
+  writeFileSync(dist("games.json"), JSON.stringify(data, null, 2) + "\n");
+  writeFileSync(dist("games.js"), `${HEAD}export const NOTICE = ${JSON.stringify(data.notice)};\nexport const GAMES = ${JSON.stringify(data.games, null, 2)};\n\n${lib}`);
+  copyFileSync(src("games.d.ts"), dist("games.d.ts"));
+  console.log(`dist/: games.json, games.js, games.d.ts – ${data.games.length} Spiele` + (missing.length ? `; noch ohne offizielle Datei (neutral): ${missing.length}` : ""));
+  if (process.env.GAMES_VERBOSE) for (const m of missing) console.log("  fehlt:", m);
+}
