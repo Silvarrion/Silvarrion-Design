@@ -6,6 +6,7 @@
       "key": "r6siege",
       "name": "Rainbow Six Siege X",
       "short": "R6",
+      "color": "#facc15",
       "publisher": "Ubisoft",
       "slugs": [
         "rainbow-six",
@@ -139,6 +140,7 @@
       "key": "cs2",
       "name": "Counter-Strike 2",
       "short": "CS2",
+      "color": "#fb923c",
       "publisher": "Valve",
       "slugs": [
         "cs2",
@@ -230,6 +232,7 @@
       "key": "lol",
       "name": "League of Legends",
       "short": "LoL",
+      "color": "#60a5fa",
       "publisher": "Riot Games",
       "slugs": [
         "lol",
@@ -356,6 +359,7 @@
       "key": "valorant",
       "name": "VALORANT",
       "short": "VAL",
+      "color": "#f87171",
       "publisher": "Riot Games",
       "slugs": [
         "valorant",
@@ -475,6 +479,7 @@
       "key": "rocket-league",
       "name": "Rocket League",
       "short": "RL",
+      "color": "#22d3ee",
       "publisher": "Psyonix / Epic Games",
       "slugs": [
         "rocket-league",
@@ -588,6 +593,7 @@
       "key": "overwatch",
       "name": "Overwatch 2",
       "short": "OW2",
+      "color": "#fbbf24",
       "publisher": "Blizzard Entertainment",
       "slugs": [
         "overwatch",

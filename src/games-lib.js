@@ -20,6 +20,12 @@ export function createGames(catalog) {
     return GAMES.find((g) => g.key === slugOrName || (g.slugs ?? []).some((s) => norm(s) === q) || (g.names ?? []).some((n) => norm(n) === q) || norm(g.name) === q) ?? null;
   }
 
+  /** Spielfarbe (#rrggbb) aus dem Katalog; null = unbekanntes Spiel oder keine Farbe → Akzentfarbe der App. */
+  function gameColor(slugOrName) {
+    const c = findGame(slugOrName)?.color;
+    return typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c) ? c : null;
+  }
+
   /** Alle Ränge eines Spiels von niedrig nach hoch: { key, label, tier, division, order, color, icon }. */
   function rankOptions(gameOrSlug) {
     const g = findGame(gameOrSlug);
@@ -80,7 +86,7 @@ export function createGames(catalog) {
     return used.length ? [NOTICE, ...used.map((g) => g.trademark)] : [];
   }
 
-  return { games: GAMES, notice: NOTICE, findGame, rankOptions, parseRank, compareRank, legalLines };
+  return { games: GAMES, notice: NOTICE, findGame, gameColor, rankOptions, parseRank, compareRank, legalLines };
 }
 
 /** Standard-Adresse des Katalogs. */

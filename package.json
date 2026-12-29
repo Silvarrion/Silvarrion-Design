@@ -1,6 +1,6 @@
 {
   "name": "silvarrion-design",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "Design-Tokens, Komponenten-CSS und Schriften aller Silvarrion-Projekte",
   "license": "MIT",
   "type": "module",

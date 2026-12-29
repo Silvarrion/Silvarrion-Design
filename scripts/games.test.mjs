@@ -71,9 +71,19 @@ test("Bilder und Rechtliches", () => {
   assert.equal(withLogo.parseRank("r6siege", "Silver II").icon, null);
 });
 
+test("Spielfarben", () => {
+  const g = createGames(sample);
+  assert.equal(g.gameColor("rainbow-six"), "#facc15");
+  assert.equal(g.gameColor("Overwatch 2"), "#fbbf24");
+  assert.equal(g.gameColor("fortnite"), null);
+  const bad = createGames({ ...sample, games: sample.games.map((x) => ({ ...x, color: "red; background:url(x)" })) });
+  assert.equal(bad.gameColor("cs2"), null);                           // nur #rrggbb, nie beliebiges CSS
+});
+
 test("leerer oder fehlender Katalog", () => {
   const empty = createGames(null);
   assert.equal(empty.findGame("cs2"), null);
+  assert.equal(empty.gameColor("cs2"), null);
   assert.deepEqual(empty.rankOptions("cs2"), []);
   assert.equal(empty.parseRank("cs2", "Level 5"), null);
 });

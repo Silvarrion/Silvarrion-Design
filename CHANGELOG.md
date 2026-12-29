@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.3 – 2026-12-29
+
+- Spielfarben zentral: Der Katalog liefert `color` (#rrggbb) je Spiel, `games.gameColor(slugOrName)` gibt sie geprüft zurück (`null` → Akzentfarbe der App). Damit haben Hub, Central, WordPress-Plugin und App dieselben Farben; eigene Farbtabellen nur noch als Rückfall, falls der Katalog nicht erreichbar ist.
+
 ## 1.4.2 – 2026-12-29
 
 - Einfarbige Logos/Abzeichen: Der Katalog meldet `logoMono` bzw. `iconMono`, wenn ein SVG seine Farbe über `currentColor` bezieht. `rankOptions`/`parseRank` geben `iconMono` mit. Solche Bilder als CSS-Maske in der Textfarbe zeichnen (`mask: url(…) center / contain no-repeat; background-color: currentColor`) – als `<img>` würden sie schwarz.

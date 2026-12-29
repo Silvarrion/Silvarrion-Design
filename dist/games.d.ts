@@ -1,6 +1,6 @@
 export type RankTier = { key: string; name: string; aliases?: string[]; divisions: string[]; color: string; icon: string | null; iconMono?: boolean; divisionIcons?: Record<string, string> };
 export type Game = {
-  key: string; name: string; short: string; publisher: string; slugs: string[]; names: string[];
+  key: string; name: string; short: string; color?: string; publisher: string; slugs: string[]; names: string[];
   trademark: string; source: string; logo: string | null; logoMono?: boolean;
   ranks: { system: string; tiers: RankTier[] } | null;
 };
@@ -9,6 +9,8 @@ export type RankOption = { key: string; label: string; tier: string; division: s
 export type Games = {
   games: Game[]; notice: string;
   findGame(slugOrName: string | Game | null | undefined): Game | null;
+  /** #rrggbb aus dem Katalog; null → Akzentfarbe der App verwenden. */
+  gameColor(slugOrName: string | Game | null | undefined): string | null;
   rankOptions(game: Game | string): RankOption[];
   parseRank(game: Game | string, label: string | null | undefined): RankOption | null;
   compareRank(game: Game | string, a: string, b: string): -1 | 0 | 1 | null;
